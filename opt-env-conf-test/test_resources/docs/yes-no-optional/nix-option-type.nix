@@ -13,28 +13,26 @@ let
       name = "definedSubmodule";
     };
     merge = submodule.merge // {
-      v2 = args:
-        let
-          configValue = name: lib.getAttr name merged.value;
-          isDefined = name: (lib.getAttr name options).isDefined;
-          merged = submodule.merge.v2 args;
-          options = merged.valueMeta.configuration.options;
-          requiredValue = name: if isDefined name then configValue name else
-          throw (lib.concatStrings [
-            "The option `"
-            (lib.showOption (lib.getAttr name options).loc)
-            "' is required but was not defined."
-          ]);
-        in
-        merged // {
-          value = lib.genAttrs required requiredValue // lib.genAttrs (lib.filter isDefined (lib.attrNames (lib.removeAttrs options [ "_module" ]))) configValue;
-        };
+      v2 = args: let
+        configValue = name: lib.getAttr name merged.value;
+        isDefined = name: (lib.getAttr name options).isDefined;
+        merged = submodule.merge.v2 args;
+        options = merged.valueMeta.configuration.options;
+        requiredValue = name: if isDefined name then configValue name else throw (lib.concatStrings [
+          "The option `"
+          (lib.showOption (lib.getAttr name options).loc)
+          "' is required but was not defined."
+        ]);
+      in
+      merged // {
+        value = lib.genAttrs required requiredValue // lib.genAttrs (lib.filter isDefined (lib.attrNames (lib.removeAttrs options ["_module"]))) configValue;
+      };
     };
     substSubModules = modules: definedType required (submodule.substSubModules modules);
     typeMerge = _: null;
   };
 in
-definedSubmodule [ ] {
+definedSubmodule [] {
   example = lib.mkOption {
     defaultText = lib.literalMD "Left out";
     description = "Example of a yes/no switch";
