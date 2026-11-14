@@ -3,44 +3,50 @@
 # opt-env-conf-test:test/OptEnvConf/APISpec.hs:25
 # To update this it, run the test with --golden-reset
 { lib }:
-({ definedSubmodule }:
-definedSubmodule (lib.types.submodule ({ config, options, ... }:
-{
-  options = {
-    __defined = lib.mkOption {
-      default = (lib.filterAttrs (name: _: options.${name}.isDefined)) {
-        big = config.big;
-      };
-      internal = true;
-      readOnly = true;
+let
+  definedSubmodule = required: declarations: definedType required (lib.types.submodule {
+    options = declarations;
+  });
+  definedType = required: submodule: submodule // {
+    emptyValue = { };
+    functor = submodule.functor // {
+      name = "definedSubmodule";
     };
-    big = lib.mkOption {
-      defaultText = lib.literalMD "None, this option is left out when it is not set.";
-      description = "big configuration object";
-      type = lib.types.nullOr (definedSubmodule (lib.types.submodule ({ config, options, ... }:
-      {
-        options = {
-          __defined = lib.mkOption {
-            default = (lib.mergeAttrs {
-              map = if options.map.isDefined then config.map else throw "The option `${lib.showOption options.map.loc}' is required but was not defined.";
-            }) ((lib.filterAttrs (name: _: options.${name}.isDefined)) {
-              sub = config.sub;
-            });
-            internal = true;
-            readOnly = true;
-          };
-          map = lib.mkOption {
-            defaultText = lib.literalMD "None, this option is required.";
-            type = lib.types.attrsOf (lib.types.attrsOf lib.types.int);
-          };
-          sub = lib.mkOption {
-            defaultText = lib.literalMD "None, this option is left out when it is not set.";
-            type = lib.types.str;
-          };
+    merge = submodule.merge // {
+      v2 = args:
+        let
+          configValue = name: lib.getAttr name merged.value;
+          isDefined = name: (lib.getAttr name options).isDefined;
+          merged = submodule.merge.v2 args;
+          options = merged.valueMeta.configuration.options;
+          requiredValue = name: if isDefined name then configValue name else
+          throw (lib.concatStrings [
+            "The option `"
+            (lib.showOption (lib.getAttr name options).loc)
+            "' is required but was not defined."
+          ]);
+        in
+        merged // {
+          value = lib.genAttrs required requiredValue // lib.genAttrs (lib.filter isDefined (lib.attrNames (lib.removeAttrs options [ "_module" ]))) configValue;
         };
-      })));
     };
+    substSubModules = modules: definedType required (submodule.substSubModules modules);
+    typeMerge = _: null;
   };
-}))) {
-  definedSubmodule = let definedSubmodule = submodule: submodule // { merge = if submodule.merge ? v2 then { __functor = self: loc: defs: (self.v2 { inherit loc defs; }).value; v2 = args: let merged = submodule.merge.v2 args; in merged // { value = merged.value.__defined; }; } else loc: defs: (submodule.merge loc defs).__defined; emptyValue = if submodule.emptyValue ? value then { value = submodule.emptyValue.value.__defined; } else submodule.emptyValue; substSubModules = modules: definedSubmodule (submodule.substSubModules modules); }; in definedSubmodule;
+in
+definedSubmodule [ ] {
+  big = lib.mkOption {
+    defaultText = lib.literalMD "Left out";
+    description = "big configuration object";
+    type = lib.types.nullOr (definedSubmodule [ "map" ] {
+      map = lib.mkOption {
+        defaultText = lib.literalMD "Required";
+        type = lib.types.attrsOf (lib.types.attrsOf lib.types.int);
+      };
+      sub = lib.mkOption {
+        defaultText = lib.literalMD "Left out";
+        type = lib.types.str;
+      };
+    });
+  };
 }

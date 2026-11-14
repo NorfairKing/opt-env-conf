@@ -19,6 +19,10 @@ let
       definition = { foo.bar.quux = "q"; };
       expected = { foo.bar.quux = "q"; };
     };
+    "keeps a null that was written" = {
+      definition = { foo.bar.quux = null; };
+      expected = { foo.bar.quux = null; };
+    };
   };
   failures = lib.filterAttrs (_: c: defined c.definition != c.expected) cases;
 in

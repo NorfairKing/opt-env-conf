@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.1.0.0] - 2026-11-11
+## [0.1.0.0] - 2026-11-14
 
 ### Added
 
@@ -10,8 +10,7 @@
 ### Removed
 
 * `goldenSettingsNixOptionsSpec`, `goldenParserNixOptionsSpec` and
-  `pureGoldenNixOptions`, along with what they rendered in `opt-env-conf`.
-  Use the type that the new functions render instead.
+  `pureGoldenNixOptions`.
 
 ## [0.0.0.5] - 2026-09-27
 

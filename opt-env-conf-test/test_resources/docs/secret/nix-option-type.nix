@@ -3,35 +3,51 @@
 # opt-env-conf-test:test/OptEnvConf/APISpec.hs:35
 # To update this it, run the test with --golden-reset
 { lib }:
-({ definedSubmodule }:
-definedSubmodule (lib.types.submodule ({ config, options, ... }:
-{
-  options = {
-    __defined = lib.mkOption {
-      default = (lib.filterAttrs (name: _: options.${name}.isDefined)) {
-        first-secret-file = config.first-secret-file;
-        second-secret = config.second-secret;
-        second-secret-file = config.second-secret-file;
-      };
-      internal = true;
-      readOnly = true;
+let
+  definedSubmodule = required: declarations: definedType required (lib.types.submodule {
+    options = declarations;
+  });
+  definedType = required: submodule: submodule // {
+    emptyValue = { };
+    functor = submodule.functor // {
+      name = "definedSubmodule";
     };
-    first-secret-file = lib.mkOption {
-      defaultText = lib.literalMD "None, this option is left out when it is not set.";
-      description = "First example secret";
-      type = lib.types.nullOr lib.types.str;
+    merge = submodule.merge // {
+      v2 = args:
+        let
+          configValue = name: lib.getAttr name merged.value;
+          isDefined = name: (lib.getAttr name options).isDefined;
+          merged = submodule.merge.v2 args;
+          options = merged.valueMeta.configuration.options;
+          requiredValue = name: if isDefined name then configValue name else
+          throw (lib.concatStrings [
+            "The option `"
+            (lib.showOption (lib.getAttr name options).loc)
+            "' is required but was not defined."
+          ]);
+        in
+        merged // {
+          value = lib.genAttrs required requiredValue // lib.genAttrs (lib.filter isDefined (lib.attrNames (lib.removeAttrs options [ "_module" ]))) configValue;
+        };
     };
-    second-secret = lib.mkOption {
-      defaultText = lib.literalMD "None, this option is left out when it is not set.";
-      description = "Second example secret, bare or in a file, only conf";
-      type = lib.types.nullOr lib.types.str;
-    };
-    second-secret-file = lib.mkOption {
-      defaultText = lib.literalMD "None, this option is left out when it is not set.";
-      description = "Second example secret, bare or in a file, only conf";
-      type = lib.types.nullOr lib.types.str;
-    };
+    substSubModules = modules: definedType required (submodule.substSubModules modules);
+    typeMerge = _: null;
   };
-}))) {
-  definedSubmodule = let definedSubmodule = submodule: submodule // { merge = if submodule.merge ? v2 then { __functor = self: loc: defs: (self.v2 { inherit loc defs; }).value; v2 = args: let merged = submodule.merge.v2 args; in merged // { value = merged.value.__defined; }; } else loc: defs: (submodule.merge loc defs).__defined; emptyValue = if submodule.emptyValue ? value then { value = submodule.emptyValue.value.__defined; } else submodule.emptyValue; substSubModules = modules: definedSubmodule (submodule.substSubModules modules); }; in definedSubmodule;
+in
+definedSubmodule [ ] {
+  first-secret-file = lib.mkOption {
+    defaultText = lib.literalMD "Left out";
+    description = "First example secret";
+    type = lib.types.nullOr lib.types.str;
+  };
+  second-secret = lib.mkOption {
+    defaultText = lib.literalMD "Left out";
+    description = "Second example secret, bare or in a file, only conf";
+    type = lib.types.nullOr lib.types.str;
+  };
+  second-secret-file = lib.mkOption {
+    defaultText = lib.literalMD "Left out";
+    description = "Second example secret, bare or in a file, only conf";
+    type = lib.types.nullOr lib.types.str;
+  };
 }

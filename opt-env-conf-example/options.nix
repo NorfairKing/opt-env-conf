@@ -3,77 +3,71 @@
 # opt-env-conf-example:test/OptEnvConf/ExampleSpec.hs:16
 # To update this it, run the test with --golden-reset
 { lib }:
-({ definedSubmodule }:
-definedSubmodule (lib.types.submodule ({ config, options, ... }:
-{
-  options = {
-    __defined = lib.mkOption {
-      default = (lib.filterAttrs (name: _: options.${name}.isDefined)) {
-        cache-directory = config.cache-directory;
-        example = config.example;
+let
+  definedSubmodule = required: declarations: definedType required (lib.types.submodule {
+    options = declarations;
+  });
+  definedType = required: submodule: submodule // {
+    emptyValue = { };
+    functor = submodule.functor // {
+      name = "definedSubmodule";
+    };
+    merge = submodule.merge // {
+      v2 = args:
+        let
+          configValue = name: lib.getAttr name merged.value;
+          isDefined = name: (lib.getAttr name options).isDefined;
+          merged = submodule.merge.v2 args;
+          options = merged.valueMeta.configuration.options;
+          requiredValue = name: if isDefined name then configValue name else
+          throw (lib.concatStrings [
+            "The option `"
+            (lib.showOption (lib.getAttr name options).loc)
+            "' is required but was not defined."
+          ]);
+        in
+        merged // {
+          value = lib.genAttrs required requiredValue // lib.genAttrs (lib.filter isDefined (lib.attrNames (lib.removeAttrs options [ "_module" ]))) configValue;
+        };
+    };
+    substSubModules = modules: definedType required (submodule.substSubModules modules);
+    typeMerge = _: null;
+  };
+in
+definedSubmodule [ ] {
+  cache-directory = lib.mkOption {
+    defaultText = lib.literalMD "Left out";
+    description = "cache directory";
+    type = lib.types.nullOr lib.types.str;
+  };
+  example = lib.mkOption {
+    defaultText = lib.literalMD "Left out";
+    type = definedSubmodule [ ] {
+      log-level = lib.mkOption {
+        defaultText = lib.literalMD "Left out";
+        description = "minimal severity of log messages";
+        type = lib.types.nullOr lib.types.str;
       };
-      internal = true;
-      readOnly = true;
-    };
-    cache-directory = lib.mkOption {
-      defaultText = lib.literalMD "None, this option is left out when it is not set.";
-      description = "cache directory";
-      type = lib.types.nullOr lib.types.str;
-    };
-    example = lib.mkOption {
-      defaultText = lib.literalMD "None, this option is left out when it is not set.";
-      type = definedSubmodule (lib.types.submodule ({ config, options, ... }:
-      {
-        options = {
-          __defined = lib.mkOption {
-            default = (lib.filterAttrs (name: _: options.${name}.isDefined)) {
-              log-level = config.log-level;
-              payment = config.payment;
-            };
-            internal = true;
-            readOnly = true;
-          };
-          log-level = lib.mkOption {
-            defaultText = lib.literalMD "None, this option is left out when it is not set.";
-            description = "minimal severity of log messages";
+      payment = lib.mkOption {
+        defaultText = lib.literalMD "Left out";
+        type = definedSubmodule [ ] {
+          currency = lib.mkOption {
+            defaultText = lib.literalMD "Left out";
+            description = "Currency";
             type = lib.types.nullOr lib.types.str;
           };
-          payment = lib.mkOption {
-            defaultText = lib.literalMD "None, this option is left out when it is not set.";
-            type = definedSubmodule (lib.types.submodule ({ config, options, ... }:
-            {
-              options = {
-                __defined = lib.mkOption {
-                  default = (lib.filterAttrs (name: _: options.${name}.isDefined)) {
-                    currency = config.currency;
-                    public-key = config.public-key;
-                    secret-key = config.secret-key;
-                  };
-                  internal = true;
-                  readOnly = true;
-                };
-                currency = lib.mkOption {
-                  defaultText = lib.literalMD "None, this option is left out when it is not set.";
-                  description = "Currency";
-                  type = lib.types.nullOr lib.types.str;
-                };
-                public-key = lib.mkOption {
-                  defaultText = lib.literalMD "None, this option is left out when it is not set.";
-                  description = "Public key";
-                  type = lib.types.nullOr lib.types.str;
-                };
-                secret-key = lib.mkOption {
-                  defaultText = lib.literalMD "None, this option is left out when it is not set.";
-                  description = "Secret key";
-                  type = lib.types.nullOr lib.types.str;
-                };
-              };
-            }));
+          public-key = lib.mkOption {
+            defaultText = lib.literalMD "Left out";
+            description = "Public key";
+            type = lib.types.nullOr lib.types.str;
+          };
+          secret-key = lib.mkOption {
+            defaultText = lib.literalMD "Left out";
+            description = "Secret key";
+            type = lib.types.nullOr lib.types.str;
           };
         };
-      }));
+      };
     };
   };
-}))) {
-  definedSubmodule = let definedSubmodule = submodule: submodule // { merge = if submodule.merge ? v2 then { __functor = self: loc: defs: (self.v2 { inherit loc defs; }).value; v2 = args: let merged = submodule.merge.v2 args; in merged // { value = merged.value.__defined; }; } else loc: defs: (submodule.merge loc defs).__defined; emptyValue = if submodule.emptyValue ? value then { value = submodule.emptyValue.value.__defined; } else submodule.emptyValue; substSubModules = modules: definedSubmodule (submodule.substSubModules modules); }; in definedSubmodule;
 }
