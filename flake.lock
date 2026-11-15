@@ -3,11 +3,11 @@
     "autodocodec": {
       "flake": false,
       "locked": {
-        "lastModified": 1794749755,
-        "narHash": "sha256-1on4CGtvmxY/TpCjEO0HPkwNJ+UCX55yQ97d5/LSey0=",
+        "lastModified": 1794750120,
+        "narHash": "sha256-iYoNd0SPZQaru9u+pWqQL3uaVrqcDWtOYRJpMTFfzhA=",
         "owner": "NorfairKing",
         "repo": "autodocodec",
-        "rev": "35b4e3cb767a32c30260938bdc6de869ad8b7492",
+        "rev": "412a2acf8e8b55a6e777d3320f463b72951f204d",
         "type": "github"
       },
       "original": {
