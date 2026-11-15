@@ -12,6 +12,7 @@
 * A setting that is not set is left out of the settings' value instead of
   being `null`.
 * `--render-nix-options` is now `--render-nix-option-type`.
+* The generated type needs nixpkgs 25.11 or newer.
 
 ### Removed
 
