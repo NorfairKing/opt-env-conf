@@ -13,6 +13,7 @@
   being `null`.
 * `--render-nix-options` is now `--render-nix-option-type`.
 * The generated type needs nixpkgs 25.11 or newer.
+* The Nix option of a setting with a default documents that default.
 
 ### Removed
 

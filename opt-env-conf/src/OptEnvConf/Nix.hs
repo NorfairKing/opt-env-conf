@@ -76,7 +76,11 @@ parserNixOptions = go
                               (optionalFieldWith' p configValSettingCodec)
                               (optionalFieldWith p configValSettingCodec)
                               (T.pack <$> settingHelp s)
-                       in objectCodecNixOptions oc
+                          -- Haskell syntax, because the setting can only be
+                          -- decoded, not encoded into Nix.
+                          withDefaultText o =
+                            o {optionDefaultText = (\(_, shown) -> T.pack (concat ["`", shown, "`"])) <$> settingDefaultValue s}
+                       in M.map withDefaultText $ objectCodecNixOptions oc
                     Just rest ->
                       let m = go' rest
                        in M.singleton p $ emptyOption {optionType = Just (OptionTypeSubmodule m)}

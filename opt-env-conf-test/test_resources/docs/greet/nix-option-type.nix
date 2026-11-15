@@ -34,12 +34,12 @@ let
 in
 definedSubmodule [] {
   greeting = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "`\"Hello\"`";
     description = "Greeting to use";
     type = lib.types.nullOr lib.types.str;
   };
   polite = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "`False`";
     description = "Whether to be polite";
     type = lib.types.nullOr lib.types.bool;
   };
