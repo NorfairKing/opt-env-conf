@@ -34,7 +34,7 @@ let
 in
 definedSubmodule [] {
   sum-type = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     description = "example";
     type = lib.types.nullOr lib.types.str;
   };

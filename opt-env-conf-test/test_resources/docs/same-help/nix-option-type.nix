@@ -34,17 +34,17 @@ let
 in
 definedSubmodule [] {
   int = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     description = "int or string";
     type = lib.types.nullOr lib.types.int;
   };
   other = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     description = "int or string";
     type = lib.types.nullOr lib.types.bool;
   };
   string = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     description = "int or string";
     type = lib.types.nullOr lib.types.str;
   };

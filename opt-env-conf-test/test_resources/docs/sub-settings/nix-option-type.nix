@@ -34,13 +34,13 @@ let
 in
 definedSubmodule [] {
   foo = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule [] {
       bar = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = definedSubmodule [] {
           quux = lib.mkOption {
-            defaultText = lib.literalMD "Left out";
+            defaultText = lib.literalMD "Unspecified";
             description = "Example with sub-settings";
             type = lib.types.nullOr lib.types.str;
           };

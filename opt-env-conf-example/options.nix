@@ -34,33 +34,33 @@ let
 in
 definedSubmodule [] {
   cache-directory = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     description = "cache directory";
     type = lib.types.nullOr lib.types.str;
   };
   example = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule [] {
       log-level = lib.mkOption {
-        defaultText = lib.literalMD "Left out, interpreted as `\"DEBUG\"`";
+        defaultText = lib.literalMD "Unspecified, interpreted as `\"DEBUG\"`";
         description = "minimal severity of log messages";
         type = lib.types.nullOr lib.types.str;
       };
       payment = lib.mkOption {
-        defaultText = lib.literalMD "Left out";
+        defaultText = lib.literalMD "Unspecified";
         type = definedSubmodule [] {
           currency = lib.mkOption {
-            defaultText = lib.literalMD "Left out";
+            defaultText = lib.literalMD "Unspecified";
             description = "Currency";
             type = lib.types.nullOr lib.types.str;
           };
           public-key = lib.mkOption {
-            defaultText = lib.literalMD "Left out";
+            defaultText = lib.literalMD "Unspecified";
             description = "Public key";
             type = lib.types.nullOr lib.types.str;
           };
           secret-key = lib.mkOption {
-            defaultText = lib.literalMD "Left out";
+            defaultText = lib.literalMD "Unspecified";
             description = "Secret key";
             type = lib.types.nullOr lib.types.str;
           };

@@ -34,7 +34,7 @@ let
 in
 definedSubmodule [] {
   example = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     description = "Example of an enable/disable switch";
     type = lib.types.nullOr lib.types.bool;
   };

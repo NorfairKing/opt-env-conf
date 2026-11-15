@@ -34,12 +34,12 @@ let
 in
 definedSubmodule [] {
   enable = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     description = "enable extra";
     type = lib.types.nullOr lib.types.bool;
   };
   number = lib.mkOption {
-    defaultText = lib.literalMD "Left out";
+    defaultText = lib.literalMD "Unspecified";
     description = "number";
     type = lib.types.nullOr lib.types.int;
   };
