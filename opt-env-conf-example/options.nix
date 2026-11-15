@@ -39,7 +39,6 @@ definedSubmodule [] {
     type = lib.types.nullOr lib.types.str;
   };
   example = lib.mkOption {
-    defaultText = lib.literalMD "Unspecified";
     type = definedSubmodule [] {
       log-level = lib.mkOption {
         defaultText = lib.literalMD "Unspecified, interpreted as `\"DEBUG\"`";
@@ -47,7 +46,6 @@ definedSubmodule [] {
         type = lib.types.nullOr lib.types.str;
       };
       payment = lib.mkOption {
-        defaultText = lib.literalMD "Unspecified";
         type = definedSubmodule [] {
           currency = lib.mkOption {
             defaultText = lib.literalMD "Unspecified";

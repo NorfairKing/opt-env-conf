@@ -34,7 +34,6 @@ let
 in
 definedSubmodule [] {
   big = lib.mkOption {
-    defaultText = lib.literalMD "Unspecified";
     description = "big configuration object";
     type = lib.types.nullOr (definedSubmodule ["map"] {
       map = lib.mkOption {
