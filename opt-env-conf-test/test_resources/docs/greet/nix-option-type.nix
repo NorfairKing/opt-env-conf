@@ -34,7 +34,7 @@ let
 in
 definedSubmodule [] {
   greeting = lib.mkOption {
-    defaultText = lib.literalExpression "\"Hello\"";
+    defaultText = lib.literalMD "Left out, interpreted as `\"Hello\"`";
     description = "Greeting to use";
     type = lib.types.nullOr lib.types.str;
   };

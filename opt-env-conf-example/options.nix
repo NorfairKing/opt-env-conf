@@ -42,7 +42,7 @@ definedSubmodule [] {
     defaultText = lib.literalMD "Left out";
     type = definedSubmodule [] {
       log-level = lib.mkOption {
-        defaultText = lib.literalExpression "\"DEBUG\"";
+        defaultText = lib.literalMD "Left out, interpreted as `\"DEBUG\"`";
         description = "minimal severity of log messages";
         type = lib.types.nullOr lib.types.str;
       };
