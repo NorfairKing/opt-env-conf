@@ -37,7 +37,7 @@ definedSubmodule [] {
     description = "big configuration object";
     type = lib.types.nullOr (definedSubmodule ["map"] {
       map = lib.mkOption {
-        defaultText = lib.literalMD "Required";
+        defaultText = lib.literalMD "None, required";
         type = lib.types.attrsOf (lib.types.attrsOf lib.types.int);
       };
       sub = lib.mkOption {
