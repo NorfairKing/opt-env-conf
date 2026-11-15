@@ -10,6 +10,8 @@ module OptEnvConf.Nix where
 
 import Autodocodec
 import Autodocodec.Nix
+import qualified Data.Aeson as JSON
+import qualified Data.Aeson.Types as JSON
 import Data.List.NonEmpty (NonEmpty (..))
 import qualified Data.List.NonEmpty as NE
 import Data.Map (Map)
@@ -76,11 +78,17 @@ parserNixOptions = go
                               (optionalFieldWith' p configValSettingCodec)
                               (optionalFieldWith p configValSettingCodec)
                               (T.pack <$> settingHelp s)
-                          -- Haskell syntax, because the setting can only be
-                          -- decoded, not encoded into Nix.
-                          withDefaultText o =
-                            o {optionDefaultText = (\(_, shown) -> T.pack (concat ["`", shown, "`"])) <$> settingDefaultValue s}
-                       in M.map withDefaultText $ objectCodecNixOptions oc
+                          -- The codec can only decode, so the default is only
+                          -- documented when what it shows as is a value that
+                          -- the codec accepts, like a number or a string.
+                          -- What else it shows as is Haskell, not Nix.
+                          documentedDefault :: Maybe JSON.Value
+                          documentedDefault = do
+                            (_, shown) <- settingDefaultValue s
+                            v <- JSON.decodeStrictText (T.pack shown)
+                            _ <- JSON.parseMaybe (parseJSONVia configValSettingCodec) v
+                            pure v
+                       in M.map (\o -> o {optionDocumentedDefault = documentedDefault}) $ objectCodecNixOptions oc
                     Just rest ->
                       let m = go' rest
                        in M.singleton p $ emptyOption {optionType = Just (OptionTypeSubmodule m)}
