@@ -35,13 +35,44 @@ rendered-values [--config-file FILE_PATH]
   config:
     list: # or null
       - <integer> # 64 bit signed integer
-  default: [1,2,3]
+  default: [1, 2, 3]
 
   a number with a codec that can only decode
   config:
     decode-only: # or null
       <integer> # 64 bit unsigned integer
   default: 5
+
+  a text with a default
+  config:
+    text: # or null
+      <string>
+  default: some-file.txt
+
+  a sum type with a default
+  config:
+    shape: # or null
+      # one of
+      [ circle
+      , rounded-square
+      ]
+  default: rounded-square
+
+  a sum type with a default from withDefault
+  config:
+    shape-with-default: # or null
+      # one of
+      [ circle
+      , rounded-square
+      ]
+  default: rounded-square
+
+  a map with a default
+  config:
+    map: # or null
+      <key>: 
+        <integer> # 64 bit signed integer
+  default: {one: 1, two: 2}
 
 .Sh OPTIONS
   -h|--help     Show this help text              
@@ -64,7 +95,7 @@ rendered-values [--config-file FILE_PATH]
     sub: # optional
       <string>
   a list with a default
-  default: [1,2,3]
+  default: [1, 2, 3]
   list:
     # or null
     - <integer> # 64 bit signed integer
@@ -73,4 +104,31 @@ rendered-values [--config-file FILE_PATH]
   decode-only:
     # or null
     <integer> # 64 bit unsigned integer
+  a text with a default
+  default: some-file.txt
+  text:
+    # or null
+    <string>
+  a sum type with a default
+  default: rounded-square
+  shape:
+    # or null
+    # one of
+    [ circle
+    , rounded-square
+    ]
+  a sum type with a default from withDefault
+  default: rounded-square
+  shape-with-default:
+    # or null
+    # one of
+    [ circle
+    , rounded-square
+    ]
+  a map with a default
+  default: {one: 1, two: 2}
+  map:
+    # or null
+    <key>: 
+      <integer> # 64 bit signed integer
 

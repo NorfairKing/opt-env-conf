@@ -5,6 +5,7 @@
 module OptEnvConf.APISpec (spec) where
 
 import Autodocodec
+import Data.List.NonEmpty (NonEmpty (..))
 import Data.Map (Map)
 import qualified Data.Map as M
 import Data.Text (Text)
@@ -308,7 +309,27 @@ bigConfigParser =
         help "big configuration object"
       ]
 
-data RenderedValues = RenderedValues !BigConfig ![Int] !Int
+data RenderedValues
+  = RenderedValues
+      !BigConfig
+      ![Int]
+      !Int
+      !String
+      !Shape
+      !Shape
+      !(Map String Int)
+
+data Shape
+  = ShapeCircle
+  | ShapeRoundedSquare
+  deriving (Show, Eq, Bounded, Enum)
+
+instance HasCodec Shape where
+  codec =
+    stringConstCodec
+      ( (ShapeCircle, "circle")
+          :| [(ShapeRoundedSquare, "rounded-square")]
+      )
 
 renderedValuesParser :: Parser RenderedValues
 renderedValuesParser =
@@ -338,6 +359,28 @@ renderedValuesParser =
         [ decodeOnlyConfWith "decode-only" (fromIntegral <$> (codec :: JSONCodec Word)),
           help "a number with a codec that can only decode",
           value 5
+        ]
+      <*> setting
+        [ conf "text",
+          help "a text with a default",
+          value "some-file.txt"
+        ]
+      <*> setting
+        [ conf "shape",
+          help "a sum type with a default",
+          value ShapeRoundedSquare
+        ]
+      <*> withDefault
+        ShapeRoundedSquare
+        ( setting
+            [ conf "shape-with-default",
+              help "a sum type with a default from withDefault"
+            ]
+        )
+      <*> setting
+        [ conf "map",
+          help "a map with a default",
+          value (M.fromList [("one", 1), ("two", 2)])
         ]
 
 enableDisableExampleParser :: Parser EnableDisable

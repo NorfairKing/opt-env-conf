@@ -29,11 +29,42 @@ example with rendered default and example values
   config:
     [37mlist[m: # [32mor null[m
       - [33m<integer>[m # [32m64 bit signed integer[m
-  default: [33m[1,2,3][m
+  default: [33m[1, 2, 3][m
 
   [34ma number with a codec that can only decode[m
   config:
     [37mdecode-only[m: # [32mor null[m
       [33m<integer>[m # [32m64 bit unsigned integer[m
   default: [33m5[m
+
+  [34ma text with a default[m
+  config:
+    [37mtext[m: # [32mor null[m
+      [33m<string>[m
+  default: [33msome-file.txt[m
+
+  [34ma sum type with a default[m
+  config:
+    [37mshape[m: # [32mor null[m
+      # [32mone of[m
+      [ circle
+      , rounded-square
+      ]
+  default: [33mrounded-square[m
+
+  [34ma sum type with a default from withDefault[m
+  config:
+    [37mshape-with-default[m: # [32mor null[m
+      # [32mone of[m
+      [ circle
+      , rounded-square
+      ]
+  default: [33mrounded-square[m
+
+  [34ma map with a default[m
+  config:
+    [37mmap[m: # [32mor null[m
+      [37m<key>[m: 
+        [33m<integer>[m # [32m64 bit signed integer[m
+  default: [33m{one: 1, two: 2}[m
 
