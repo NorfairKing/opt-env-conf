@@ -1,5 +1,5 @@
   [34man object with a default and an example[m
-  default: [33mthe default big configuration[m
+  default: [33m{map: {a: {b: 1}}}[m
   [37mbig[m:
     # [32mor null[m
     # BigConfig

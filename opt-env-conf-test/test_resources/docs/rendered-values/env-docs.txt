@@ -34,7 +34,7 @@ AnyDocsAnd
                    ])
             ) :|
               []
-        , confDocDefault = Just "the default big configuration"
+        , confDocDefault = Just "{map: {a: {b: 1}}}"
         , confDocExamples = []
         , confDocHelp = Just "an object with a default and an example"
         }

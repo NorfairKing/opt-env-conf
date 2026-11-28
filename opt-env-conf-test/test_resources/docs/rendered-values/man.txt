@@ -29,7 +29,7 @@ rendered-values [--config-file FILE_PATH]
             <integer> # 64 bit signed integer
       sub: # optional
         <string>
-  default: the default big configuration
+  default: {map: {a: {b: 1}}}
 
   a list with a default
   config:
@@ -84,7 +84,7 @@ rendered-values [--config-file FILE_PATH]
 
 .Sh CONFIGURATION VALUES
   an object with a default and an example
-  default: the default big configuration
+  default: {map: {a: {b: 1}}}
   big:
     # or null
     # BigConfig

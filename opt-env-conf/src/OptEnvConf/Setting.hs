@@ -1,7 +1,6 @@
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
@@ -11,8 +10,6 @@ module OptEnvConf.Setting
   ( Setting (..),
     EnvVarSetting (..),
     ConfigValSetting (..),
-    ShownDefault (..),
-    shownDefaultString,
 
     -- * Builders
     help,
@@ -108,7 +105,7 @@ data Setting a = Setting
     -- | Which and how to parse config values
     settingConfigVals :: !(Maybe (NonEmpty (ConfigValSetting a))),
     -- | Default value, if none of the above find the setting.
-    settingDefaultValue :: !(Maybe (a, ShownDefault)),
+    settingDefaultValue :: !(Maybe (a, String)),
     -- | Example values
     settingExamples :: ![String],
     -- | Example values, rendered with the 'configValSettingEncoder's
@@ -139,22 +136,8 @@ hashSetting Setting {..} =
         `hashWithSalt` settingTryOption
         `hashWithSalt` settingEnvVars
         `hashWithSalt` (NE.map configValSettingPath <$> settingConfigVals)
-        `hashWithSalt` (shownDefaultString . snd <$> settingDefaultValue)
+        `hashWithSalt` (snd <$> settingDefaultValue)
     )
-
--- | How a default value is shown in documentation
-data ShownDefault
-  = -- | Shown with 'show'.
-    -- Documentation shows what a 'configValSettingEncoder' renders instead,
-    -- when there is one, because 'show' shows Haskell syntax.
-    ShownDefaultViaShow !String
-  | -- | Shown by a function that the programmer chose for documentation.
-    ShownDefaultExplicit !String
-
-shownDefaultString :: ShownDefault -> String
-shownDefaultString = \case
-  ShownDefaultViaShow s -> s
-  ShownDefaultExplicit s -> s
 
 data EnvVarSetting = EnvVarSetting
   { envVarSettingVar :: !String,
@@ -293,7 +276,7 @@ data BuildInstruction a
   | BuildAddShort !Char
   | BuildAddEnv !EnvVarSetting
   | BuildAddConf !(ConfigValSetting a)
-  | BuildSetDefault !a !ShownDefault
+  | BuildSetDefault !a !String
   | BuildAddExample !String
   | BuildAddValueExample !a
   | BuildSetHidden
@@ -507,18 +490,21 @@ name s =
 -- Multiple 'value's override eachother.
 --
 -- Documentation shows the default the way it would be written in a
--- configuration file when the setting has a configuration codec that can
+-- configuration file, when the setting has a configuration codec that can
 -- encode it, and with 'show' otherwise.
--- Use 'valueWithShown' to choose how it is shown.
 --
 -- API Note: @default@ is not a valid identifier in Haskell.
 -- I'd also have preferred @default@ instead.
 value :: (Show a) => a -> Builder a
-value a = Builder [BuildSetDefault a (ShownDefaultViaShow (show a))]
+value = valueWithShown show
 
 -- | Set the default value, along with version of it shown by a custom function.
+--
+-- The custom function is only used when the setting has no configuration
+-- codec that can encode the default.
 valueWithShown :: (a -> String) -> a -> Builder a
-valueWithShown show' a = Builder [BuildSetDefault a (ShownDefaultExplicit (show' a))]
+valueWithShown show' a = Builder [BuildSetDefault a (show' a)]
+{-# DEPRECATED valueWithShown "Use 'value' instead. Documentation shows a default the way it would be written in a configuration file, so a custom function to show it is no longer needed." #-}
 
 -- | Provide an example value for documentation.
 --
