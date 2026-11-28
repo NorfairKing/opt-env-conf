@@ -14,5 +14,5 @@ withDefault example
 
   [34msecond[m
   switch: [37m-s[m[36m|[m[37m--second[m
-  default: [33mSecond[m
+  default: [33m--second[m
 

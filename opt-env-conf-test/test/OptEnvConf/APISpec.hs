@@ -37,6 +37,7 @@ spec = do
   exampleParserSpec "sum-type" "Sum type example" sumTypeParser
   exampleParserSpec "secret" "Secrets example" secretParser
   exampleParserSpec "with-default" "withDefault example" withDefaultParser
+  exampleParserSpec "with-default-first" "withDefault example with the first alternative as the default" withDefaultFirstParser
   exampleParserSpec "greet" "hello world example" greetParser
   exampleParserSpec "three-commands" "example with three commands" threeCommandsParser
   exampleParserSpec "sub-commands" "example with subcommands" subCommandsParser
@@ -251,6 +252,9 @@ instance HasParser FirstOrSecond where
 
 withDefaultParser :: Parser FirstOrSecond
 withDefaultParser = withDefault Second settingsParser
+
+withDefaultFirstParser :: Parser FirstOrSecond
+withDefaultFirstParser = withDefault First settingsParser
 
 data Greet = Greet !String !String !Bool
 

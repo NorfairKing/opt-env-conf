@@ -104,7 +104,7 @@ import Data.Text (Text)
 import qualified Data.Text as T
 import qualified Data.Text.IO as T
 import GHC.Stack (HasCallStack, SrcLoc, callStack, getCallStack, withFrozenCallStack)
-import OptEnvConf.Args (Dashed (..), prefixDashed)
+import OptEnvConf.Args (Dashed (..), prefixDashed, renderDashed)
 import OptEnvConf.Capability
 import OptEnvConf.Casing
 import OptEnvConf.Completer
@@ -538,9 +538,37 @@ someNonEmpty = ParserSome mLoc
 --
 -- This does nothing if the parser already has a default value.
 --
--- Documentation shows the default like 'value' does.
+-- Documentation shows the default like 'value' does, except that a default
+-- that one of the given parser's alternatives switches to is shown as that
+-- switch, like @--all@ for @withDefault All (choice [.., setting [switch All, long "all"]])@.
 withDefault :: (Show a) => a -> Parser a -> Parser a
-withDefault = withShownDefault show
+withDefault defaultValue p =
+  withShownDefault
+    (const (fromMaybe (show defaultValue) (defaultSwitch (show defaultValue) p)))
+    defaultValue
+    p
+
+-- | The switch, among the alternatives of a parser, that switches to a value
+-- that shows as the given string.
+--
+-- Comparing what values show as lets 'withDefault' find the switch without
+-- an 'Eq' constraint.
+defaultSwitch :: (Show a) => String -> Parser a -> Maybe String
+defaultSwitch shownDefault =
+  let alternativeSettings :: Parser a -> [Setting a]
+      alternativeSettings = \case
+        ParserSetting _ s -> [s]
+        ParserAlt p1 p2 -> alternativeSettings p1 ++ alternativeSettings p2
+        _ -> []
+      preferredDashed :: [Dashed] -> Maybe Dashed
+      preferredDashed dasheds =
+        listToMaybe $
+          [d | d@(DashedLong _) <- dasheds] ++ [d | d@(DashedShort _) <- dasheds]
+   in \p -> listToMaybe $ do
+        s <- alternativeSettings p
+        switchValue <- maybeToList (settingSwitchValue s)
+        guard $ show switchValue == shownDefault
+        renderDashed <$> maybeToList (preferredDashed (settingDasheds s))
 
 {-# DEPRECATED withShownDefault "Use 'withDefault' instead. Documentation shows a default the way it would be written in a configuration file, so a custom function to show it is no longer needed." #-}
 
