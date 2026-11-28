@@ -1,4 +1,4 @@
-[36mUsage: [m[33mwith-default[m [36m[[m[37m-f[m[36m|[m[37m--first[m [36m|[m [36m[[m[37m-s[m[36m|[m[37m--second[m[36m][m[36m][m
+[36mUsage: [m[33mwith-default[m [36m[[m[37m-f[m[36m|[m[37m--first[m [36m|[m [37m-s[m[36m|[m[37m--second[m[36m][m
 
 withDefault example
 
@@ -14,5 +14,5 @@ withDefault example
 
   [34msecond[m
   switch: [37m-s[m[36m|[m[37m--second[m
-  default: [33mSecond[m
+  default: [33m--second[m
 

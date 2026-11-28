@@ -1,37 +1,41 @@
 Alt
-  (Setting
-     Nothing
+  (Alt
      (Setting
-        [ DashedShort 'f' , DashedLong ('f' :| "irst") ]
-        []
-        False
-        (Just _)
-        False
         Nothing
-        Nothing
-        Nothing
-        []
-        []
-        False
-        Nothing
-        (Just "first")
-        Nothing
-        (fromList [])))
-  (Setting
-     Nothing
+        (Setting
+           [ DashedShort 'f' , DashedLong ('f' :| "irst") ]
+           []
+           False
+           (Just _)
+           False
+           Nothing
+           Nothing
+           Nothing
+           False
+           []
+           []
+           False
+           Nothing
+           (Just "first")
+           Nothing
+           (fromList [])))
      (Setting
-        [ DashedShort 's' , DashedLong ('s' :| "econd") ]
-        []
-        False
-        (Just _)
-        False
         Nothing
-        Nothing
-        (Just _)
-        []
-        []
-        False
-        Nothing
-        (Just "second")
-        Nothing
-        (fromList [])))
+        (Setting
+           [ DashedShort 's' , DashedLong ('s' :| "econd") ]
+           []
+           False
+           (Just _)
+           False
+           Nothing
+           Nothing
+           Nothing
+           True
+           []
+           []
+           False
+           Nothing
+           (Just "second")
+           Nothing
+           (fromList []))))
+  (Pure _)

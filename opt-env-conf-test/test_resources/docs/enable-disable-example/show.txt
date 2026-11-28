@@ -28,6 +28,7 @@ WithConfig
                        []))
                  Nothing
                  Nothing
+                 False
                  []
                  []
                  False
@@ -53,6 +54,7 @@ WithConfig
               Nothing
               Nothing
               Nothing
+              False
               []
               []
               False
@@ -77,6 +79,7 @@ WithConfig
                  Nothing
                  Nothing
                  Nothing
+                 False
                  []
                  []
                  True
@@ -101,6 +104,7 @@ WithConfig
                     Nothing
                     Nothing
                     Nothing
+                    False
                     []
                     []
                     True
@@ -133,6 +137,7 @@ WithConfig
                              (Just _) :|
                              []))
                        Nothing
+                       False
                        []
                        [ _ ]
                        False

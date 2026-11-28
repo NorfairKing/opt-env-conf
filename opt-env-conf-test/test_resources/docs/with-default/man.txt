@@ -7,7 +7,7 @@
 .Sh VERSION
 0.0.0
 .Sh SYNOPSIS
-with-default [-f|--first | [-s|--second]]
+with-default [-f|--first | -s|--second]
 .Sh SETTINGS
   Show this help text
   switch: -h|--help
@@ -20,11 +20,11 @@ with-default [-f|--first | [-s|--second]]
 
   second
   switch: -s|--second
-  default: Second
+  default: --second
 
 .Sh OPTIONS
-  -h|--help   Show this help text                              
-  --version   Output version information: 0.0.0                
-  -f|--first  first                                            
-  -s|--second second                            default: Second
+  -h|--help   Show this help text                                
+  --version   Output version information: 0.0.0                  
+  -f|--first  first                                              
+  -s|--second second                            default: --second
 

@@ -34,7 +34,7 @@ AnyDocsAnd
                    ])
             ) :|
               []
-        , confDocDefault = Just "the default big configuration"
+        , confDocDefault = Just "{map: {a: {b: 1}}}"
         , confDocExamples = []
         , confDocHelp = Just "an object with a default and an example"
         }
@@ -53,7 +53,7 @@ AnyDocsAnd
                    ])
             ) :|
               []
-        , confDocDefault = Just "[1,2,3]"
+        , confDocDefault = Just "[1, 2, 3]"
         , confDocExamples = []
         , confDocHelp = Just "a list with a default"
         }
@@ -72,5 +72,74 @@ AnyDocsAnd
         , confDocDefault = Just "5"
         , confDocExamples = []
         , confDocHelp = Just "a number with a codec that can only decode"
+        }
+  , AnyDocsSingle
+      ConfDoc
+        { confDocKeys =
+            ( "text" :| []
+            , AnyOfSchema
+                (NullSchema :|
+                   [ StringSchema
+                       StringBounds
+                         { stringBoundsMinLength = Nothing
+                         , stringBoundsMaxLength = Nothing
+                         }
+                   ])
+            ) :|
+              []
+        , confDocDefault = Just "some-file.txt"
+        , confDocExamples = []
+        , confDocHelp = Just "a text with a default"
+        }
+  , AnyDocsSingle
+      ConfDoc
+        { confDocKeys =
+            ( "shape" :| []
+            , AnyOfSchema
+                (NullSchema :|
+                   [ OneOfSchema
+                       (ValueSchema (String "circle") :|
+                          [ ValueSchema (String "rounded-square") ])
+                   ])
+            ) :|
+              []
+        , confDocDefault = Just "rounded-square"
+        , confDocExamples = []
+        , confDocHelp = Just "a sum type with a default"
+        }
+  , AnyDocsSingle
+      ConfDoc
+        { confDocKeys =
+            ( "shape-with-default" :| []
+            , AnyOfSchema
+                (NullSchema :|
+                   [ OneOfSchema
+                       (ValueSchema (String "circle") :|
+                          [ ValueSchema (String "rounded-square") ])
+                   ])
+            ) :|
+              []
+        , confDocDefault = Just "rounded-square"
+        , confDocExamples = []
+        , confDocHelp = Just "a sum type with a default from withDefault"
+        }
+  , AnyDocsSingle
+      ConfDoc
+        { confDocKeys =
+            ( "map" :| []
+            , AnyOfSchema
+                (NullSchema :|
+                   [ MapSchema
+                       (IntegerSchema
+                          Bounds
+                            { boundsLower = Just (-9223372036854775808)
+                            , boundsUpper = Just 9223372036854775807
+                            })
+                   ])
+            ) :|
+              []
+        , confDocDefault = Just "{one: 1, two: 2}"
+        , confDocExamples = []
+        , confDocHelp = Just "a map with a default"
         }
   ]

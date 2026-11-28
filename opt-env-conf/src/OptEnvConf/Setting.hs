@@ -49,6 +49,7 @@ module OptEnvConf.Setting
 
     -- * Internal
     showSettingABit,
+    settingPreferredDashed,
     SettingHash (..),
     hashSetting,
     completeBuilder,
@@ -106,6 +107,9 @@ data Setting a = Setting
     settingConfigVals :: !(Maybe (NonEmpty (ConfigValSetting a))),
     -- | Default value, if none of the above find the setting.
     settingDefaultValue :: !(Maybe (a, String)),
+    -- | Whether documentation shows this switch as the default of a parser
+    -- that it is an alternative of.
+    settingDocumentedAsDefault :: !Bool,
     -- | Example values
     settingExamples :: ![String],
     -- | Example values, rendered with the 'configValSettingEncoder's
@@ -202,14 +206,23 @@ emptySetting =
       settingValueExamples = [],
       settingHidden = False,
       settingDefaultValue = Nothing,
+      settingDocumentedAsDefault = False,
       settingCompleter = Nothing,
       settingRequiredCapabilities = Set.empty
     }
 
+-- | The dashed that documentation shows a setting as: a long one when it has
+-- one.
+settingPreferredDashed :: Setting a -> Maybe Dashed
+settingPreferredDashed Setting {..} =
+  listToMaybe $
+    [d | d@(DashedLong _) <- settingDasheds]
+      ++ [d | d@(DashedShort _) <- settingDasheds]
+
 -- | Show a 'Setting' as much as possible, for debugging
 showSettingABit :: Setting a -> ShowS
 showSettingABit Setting {..} =
-  let Setting _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ = undefined
+  let Setting _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ = undefined
    in showParen True $
         showString "Setting "
           . showsPrec 11 settingDasheds
@@ -227,6 +240,8 @@ showSettingABit Setting {..} =
           . showMaybeWith (showNonEmptyWith showConfigValSettingABit) settingConfigVals
           . showString " "
           . showMaybeWith (\_ -> showString "_") settingDefaultValue
+          . showString " "
+          . showsPrec 11 settingDocumentedAsDefault
           . showString " "
           . showsPrec 11 settingExamples
           . showString " "
@@ -489,14 +504,22 @@ name s =
 --
 -- Multiple 'value's override eachother.
 --
+-- Documentation shows the default the way it would be written in a
+-- configuration file, when the setting has a configuration codec that can
+-- encode it, and with 'show' otherwise.
+--
 -- API Note: @default@ is not a valid identifier in Haskell.
 -- I'd also have preferred @default@ instead.
 value :: (Show a) => a -> Builder a
 value = valueWithShown show
 
 -- | Set the default value, along with version of it shown by a custom function.
+--
+-- The custom function is only used when the setting has no configuration
+-- codec that can encode the default.
 valueWithShown :: (a -> String) -> a -> Builder a
 valueWithShown show' a = Builder [BuildSetDefault a (show' a)]
+{-# DEPRECATED valueWithShown "Use 'value' instead. Documentation shows a default the way it would be written in a configuration file, so a custom function to show it is no longer needed." #-}
 
 -- | Provide an example value for documentation.
 --

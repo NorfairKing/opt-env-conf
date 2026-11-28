@@ -7,6 +7,7 @@ AnyDocsOr
            , optDocTryOption = False
            , optDocDasheds = [ DashedLong ('[' :| "no-]example") ]
            , optDocDefault = Nothing
+           , optDocDefaultIsSwitch = False
            , optDocExamples = []
            , optDocMetavar = Nothing
            , optDocHelp = Just "Example of a yes/no switch"

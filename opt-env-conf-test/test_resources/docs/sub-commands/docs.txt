@@ -10,6 +10,7 @@ AnyDocsAnd
                , setDocEnvVars = Just ("CONFIG_FILE" :| [])
                , setDocConfKeys = Nothing
                , setDocDefault = Nothing
+               , setDocDefaultIsSwitch = False
                , setDocExamples = []
                , setDocMetavar = Just "FILE_PATH"
                , setDocHelp = Just "Path to the configuration file"
@@ -44,6 +45,7 @@ AnyDocsAnd
                             ) :|
                               [])
                      , setDocDefault = Nothing
+                     , setDocDefaultIsSwitch = False
                      , setDocExamples = [ "john" ]
                      , setDocMetavar = Just "NAME"
                      , setDocHelp = Just "name"

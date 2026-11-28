@@ -19,7 +19,7 @@ hello world example
   config:
     [37mgreeting[m: # [32mor null[m
       [33m<string>[m
-  default: [33m"Hello"[m
+  default: [33mHello[m
   example: [33mGreetings[m
 
   [34mWho to greet[m
@@ -32,5 +32,5 @@ hello world example
   config:
     [37mpolite[m: # [32mor null[m
       [33m<boolean>[m
-  default: [33mFalse[m
+  default: [33mfalse[m
 

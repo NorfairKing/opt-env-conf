@@ -8,11 +8,16 @@ AnyDocsAnd
                , optDocTryOption = True
                , optDocDasheds = [ DashedLong ('c' :| "onfig-file") ]
                , optDocDefault = Nothing
+               , optDocDefaultIsSwitch = False
                , optDocExamples = []
                , optDocMetavar = Just "FILE_PATH"
                , optDocHelp = Just "Path to the configuration file"
                })
       ]
+  , AnyDocsSingle Nothing
+  , AnyDocsSingle Nothing
+  , AnyDocsSingle Nothing
+  , AnyDocsSingle Nothing
   , AnyDocsSingle Nothing
   , AnyDocsSingle Nothing
   , AnyDocsSingle Nothing

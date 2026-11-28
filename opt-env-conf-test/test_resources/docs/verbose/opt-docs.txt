@@ -7,6 +7,7 @@ AnyDocsOr
            , optDocTryOption = False
            , optDocDasheds = [ DashedShort 'v' ]
            , optDocDefault = Nothing
+           , optDocDefaultIsSwitch = False
            , optDocExamples = []
            , optDocMetavar = Nothing
            , optDocHelp =

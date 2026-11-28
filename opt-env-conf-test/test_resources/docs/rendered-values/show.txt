@@ -28,6 +28,7 @@ WithConfig
                        []))
                  Nothing
                  Nothing
+                 False
                  []
                  []
                  False
@@ -38,11 +39,197 @@ WithConfig
         (Check Nothing False (fromList []) _ (Pure _))))
   (Ap
      (Ap
-        (Check
-           Nothing
-           True
-           (fromList [])
-           _
+        (Ap
+           (Ap
+              (Ap
+                 (Ap
+                    (Check
+                       Nothing
+                       True
+                       (fromList [])
+                       _
+                       (Setting
+                          Nothing
+                          (Setting
+                             []
+                             []
+                             False
+                             Nothing
+                             False
+                             Nothing
+                             (Just
+                                (ConfigValSetting
+                                   ("big" :| [])
+                                   BimapCodec
+                                   _
+                                   _
+                                   (EitherCodec
+                                      PossiblyJointUnion
+                                      NullCodec
+                                      (ObjectOfCodec
+                                         (Just "BigConfig")
+                                         (ApCodec
+                                            (BimapCodec
+                                               _
+                                               _
+                                               (RequiredKeyCodec
+                                                  "map"
+                                                  Nothing
+                                                  (MapCodec
+                                                     (MapCodec
+                                                        (BimapCodec
+                                                           _
+                                                           _
+                                                           (IntegerCodec
+                                                              Nothing
+                                                              Bounds
+                                                                { boundsLower =
+                                                                    Just (-9223372036854775808)
+                                                                , boundsUpper =
+                                                                    Just 9223372036854775807
+                                                                }))))))
+                                            (BimapCodec
+                                               _
+                                               _
+                                               (OptionalKeyCodec
+                                                  "sub"
+                                                  Nothing
+                                                  (StringCodec
+                                                     Nothing
+                                                     StringBounds
+                                                       { stringBoundsMinLength = Nothing
+                                                       , stringBoundsMaxLength = Nothing
+                                                       }))))))
+                                   (Just _) :|
+                                   []))
+                             (Just _)
+                             False
+                             []
+                             [ _ ]
+                             False
+                             Nothing
+                             (Just "an object with a default and an example")
+                             Nothing
+                             (fromList []))))
+                    (Setting
+                       Nothing
+                       (Setting
+                          []
+                          []
+                          False
+                          Nothing
+                          False
+                          Nothing
+                          (Just
+                             (ConfigValSetting
+                                ("list" :| [])
+                                BimapCodec
+                                _
+                                _
+                                (EitherCodec
+                                   PossiblyJointUnion
+                                   NullCodec
+                                   (BimapCodec
+                                      _
+                                      _
+                                      (ArrayOfCodec
+                                         Nothing
+                                         (BimapCodec
+                                            _
+                                            _
+                                            (IntegerCodec
+                                               Nothing
+                                               Bounds
+                                                 { boundsLower = Just (-9223372036854775808)
+                                                 , boundsUpper = Just 9223372036854775807
+                                                 })))))
+                                (Just _) :|
+                                []))
+                          (Just _)
+                          False
+                          []
+                          []
+                          False
+                          Nothing
+                          (Just "a list with a default")
+                          Nothing
+                          (fromList []))))
+                 (Setting
+                    Nothing
+                    (Setting
+                       []
+                       []
+                       False
+                       Nothing
+                       False
+                       Nothing
+                       (Just
+                          (ConfigValSetting
+                             ("decode-only" :| [])
+                             BimapCodec
+                             _
+                             _
+                             (EitherCodec
+                                PossiblyJointUnion
+                                NullCodec
+                                (BimapCodec
+                                   _
+                                   _
+                                   (IntegerCodec
+                                      Nothing
+                                      Bounds
+                                        { boundsLower = Just 0
+                                        , boundsUpper = Just 18446744073709551615
+                                        })))
+                             Nothing :|
+                             []))
+                       (Just _)
+                       False
+                       []
+                       []
+                       False
+                       Nothing
+                       (Just "a number with a codec that can only decode")
+                       Nothing
+                       (fromList []))))
+              (Setting
+                 Nothing
+                 (Setting
+                    []
+                    []
+                    False
+                    Nothing
+                    False
+                    Nothing
+                    (Just
+                       (ConfigValSetting
+                          ("text" :| [])
+                          BimapCodec
+                          _
+                          _
+                          (EitherCodec
+                             PossiblyJointUnion
+                             NullCodec
+                             (BimapCodec
+                                _
+                                _
+                                (StringCodec
+                                   Nothing
+                                   StringBounds
+                                     { stringBoundsMinLength = Nothing
+                                     , stringBoundsMaxLength = Nothing
+                                     })))
+                          (Just _) :|
+                          []))
+                    (Just _)
+                    False
+                    []
+                    []
+                    False
+                    Nothing
+                    (Just "a text with a default")
+                    Nothing
+                    (fromList []))))
            (Setting
               Nothing
               (Setting
@@ -54,39 +241,34 @@ WithConfig
                  Nothing
                  (Just
                     (ConfigValSetting
-                       ("big" :| [])
+                       ("shape" :| [])
                        BimapCodec
                        _
                        _
                        (EitherCodec
                           PossiblyJointUnion
                           NullCodec
-                          (ObjectOfCodec
-                             (Just "BigConfig")
-                             (ApCodec
+                          (BimapCodec
+                             _
+                             _
+                             (EitherCodec
+                                DisjointUnion
                                 (BimapCodec
                                    _
                                    _
-                                   (RequiredKeyCodec
-                                      "map"
-                                      Nothing
-                                      (MapCodec
-                                         (MapCodec
-                                            (BimapCodec
-                                               _
-                                               _
-                                               (IntegerCodec
-                                                  Nothing
-                                                  Bounds
-                                                    { boundsLower = Just (-9223372036854775808)
-                                                    , boundsUpper = Just 9223372036854775807
-                                                    }))))))
+                                   (EqCodec
+                                      "circle"
+                                      (StringCodec
+                                         Nothing
+                                         StringBounds
+                                           { stringBoundsMinLength = Nothing
+                                           , stringBoundsMaxLength = Nothing
+                                           })))
                                 (BimapCodec
                                    _
                                    _
-                                   (OptionalKeyCodec
-                                      "sub"
-                                      Nothing
+                                   (EqCodec
+                                      "rounded-square"
                                       (StringCodec
                                          Nothing
                                          StringBounds
@@ -96,11 +278,12 @@ WithConfig
                        (Just _) :|
                        []))
                  (Just _)
+                 False
                  []
-                 [ _ ]
+                 []
                  False
                  Nothing
-                 (Just "an object with a default and an example")
+                 (Just "a sum type with a default")
                  Nothing
                  (fromList []))))
         (Setting
@@ -114,7 +297,7 @@ WithConfig
               Nothing
               (Just
                  (ConfigValSetting
-                    ("list" :| [])
+                    ("shape-with-default" :| [])
                     BimapCodec
                     _
                     _
@@ -124,25 +307,39 @@ WithConfig
                        (BimapCodec
                           _
                           _
-                          (ArrayOfCodec
-                             Nothing
+                          (EitherCodec
+                             DisjointUnion
                              (BimapCodec
                                 _
                                 _
-                                (IntegerCodec
-                                   Nothing
-                                   Bounds
-                                     { boundsLower = Just (-9223372036854775808)
-                                     , boundsUpper = Just 9223372036854775807
-                                     })))))
+                                (EqCodec
+                                   "circle"
+                                   (StringCodec
+                                      Nothing
+                                      StringBounds
+                                        { stringBoundsMinLength = Nothing
+                                        , stringBoundsMaxLength = Nothing
+                                        })))
+                             (BimapCodec
+                                _
+                                _
+                                (EqCodec
+                                   "rounded-square"
+                                   (StringCodec
+                                      Nothing
+                                      StringBounds
+                                        { stringBoundsMinLength = Nothing
+                                        , stringBoundsMaxLength = Nothing
+                                        }))))))
                     (Just _) :|
                     []))
               (Just _)
+              False
               []
               []
               False
               Nothing
-              (Just "a list with a default")
+              (Just "a sum type with a default from withDefault")
               Nothing
               (fromList []))))
      (Setting
@@ -156,29 +353,31 @@ WithConfig
            Nothing
            (Just
               (ConfigValSetting
-                 ("decode-only" :| [])
+                 ("map" :| [])
                  BimapCodec
                  _
                  _
                  (EitherCodec
                     PossiblyJointUnion
                     NullCodec
-                    (BimapCodec
-                       _
-                       _
-                       (IntegerCodec
-                          Nothing
-                          Bounds
-                            { boundsLower = Just 0
-                            , boundsUpper = Just 18446744073709551615
-                            })))
-                 Nothing :|
+                    (MapCodec
+                       (BimapCodec
+                          _
+                          _
+                          (IntegerCodec
+                             Nothing
+                             Bounds
+                               { boundsLower = Just (-9223372036854775808)
+                               , boundsUpper = Just 9223372036854775807
+                               }))))
+                 (Just _) :|
                  []))
            (Just _)
+           False
            []
            []
            False
            Nothing
-           (Just "a number with a codec that can only decode")
+           (Just "a map with a default")
            Nothing
            (fromList []))))

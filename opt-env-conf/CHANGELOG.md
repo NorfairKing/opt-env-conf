@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.18.0.0] - 2026-11-28
+
+### Changed
+
+* Documentation shows a default value the way it would be written in a
+  configuration file, rendered by the setting's configuration codec as YAML
+  on one line, instead of with `show` or a custom function.
+  A default of a setting without a configuration codec that can encode it is
+  shown as before.
+* Documentation shows a default from `withDefault` that one of the parser's
+  alternative switches switches to as that switch, like `--all`, at that
+  switch.
+* `Setting` has a new field `settingDocumentedAsDefault`, and `SetDoc` and
+  `OptDoc` have new fields `setDocDefaultIsSwitch` and
+  `optDocDefaultIsSwitch`.
+
+### Deprecated
+
+* `valueWithShown` and `withShownDefault`, because documentation no longer
+  uses their custom function when a configuration codec can encode the
+  default.
+  Use `value` and `withDefault` instead.
+
 ## [0.17.0.0] - 2026-11-16
 
 ### Added

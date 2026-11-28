@@ -28,6 +28,7 @@ WithConfig
                        []))
                  Nothing
                  Nothing
+                 False
                  []
                  []
                  False
@@ -80,6 +81,7 @@ WithConfig
                         (Just _) :|
                         []))
                   Nothing
+                  False
                   [ "john" ]
                   []
                   False

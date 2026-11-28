@@ -9,6 +9,7 @@ AnyDocsOr
            , setDocEnvVars = Nothing
            , setDocConfKeys = Nothing
            , setDocDefault = Nothing
+           , setDocDefaultIsSwitch = False
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "first"
@@ -22,9 +23,11 @@ AnyDocsOr
            , setDocDasheds = [ DashedShort 's' , DashedLong ('s' :| "econd") ]
            , setDocEnvVars = Nothing
            , setDocConfKeys = Nothing
-           , setDocDefault = Just "Second"
+           , setDocDefault = Just "--second"
+           , setDocDefaultIsSwitch = True
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "second"
            })
+  , AnyDocsSingle Nothing
   ]

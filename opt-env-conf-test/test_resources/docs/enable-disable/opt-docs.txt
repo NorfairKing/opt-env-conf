@@ -7,6 +7,7 @@ AnyDocsOr
            , optDocTryOption = False
            , optDocDasheds = [ DashedLong ('(' :| "enable|disable)-example") ]
            , optDocDefault = Nothing
+           , optDocDefaultIsSwitch = False
            , optDocExamples = []
            , optDocMetavar = Nothing
            , optDocHelp = Just "Example of an enable/disable switch"

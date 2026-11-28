@@ -537,11 +537,49 @@ someNonEmpty = ParserSome mLoc
 -- cases.
 --
 -- This does nothing if the parser already has a default value.
+--
+-- Documentation shows the default like 'value' does, except that a default
+-- that one of the given parser's alternatives switches to is shown as that
+-- switch, like @--all@ for @withDefault All (choice [.., setting [switch All, long "all"]])@.
 withDefault :: (Show a) => a -> Parser a -> Parser a
-withDefault = withShownDefault show
+withDefault defaultValue p =
+  case markDefaultSwitch (show defaultValue) p of
+    Just marked | not (alreadyDefaults p) -> ParserAlt marked (ParserPure defaultValue)
+    _ -> withShownDefault show defaultValue p
+
+-- | Mark the switch, among the alternatives of a parser, that switches to a
+-- value that shows as the given string, as documented as the default.
+--
+-- Comparing what values show as lets 'withDefault' find the switch without
+-- an 'Eq' constraint.
+markDefaultSwitch :: (Show a) => String -> Parser a -> Maybe (Parser a)
+markDefaultSwitch shownDefault = \case
+  ParserSetting mLoc s -> do
+    switchValue <- settingSwitchValue s
+    guard $ show switchValue == shownDefault
+    _ <- settingPreferredDashed s
+    pure $ ParserSetting mLoc s {settingDocumentedAsDefault = True}
+  ParserAlt p1 p2 -> case markDefaultSwitch shownDefault p1 of
+    Just p1' -> Just (ParserAlt p1' p2)
+    Nothing -> ParserAlt p1 <$> markDefaultSwitch shownDefault p2
+  _ -> Nothing
+
+-- | Whether a parser already falls back to a default value, in which case
+-- 'withDefault' does nothing.
+alreadyDefaults :: Parser a -> Bool
+alreadyDefaults = \case
+  ParserPure _ -> True
+  ParserAlt _ p2 -> alreadyDefaults p2
+  ParserSetting _ s -> isJust (settingDefaultValue s)
+  _ -> False
+
+{-# DEPRECATED withShownDefault "Use 'withDefault' instead. Documentation shows a default the way it would be written in a configuration file, so a custom function to show it is no longer needed." #-}
 
 -- | Like 'withDefault' but lets you specfiy how to show the default value
 -- yourself.
+--
+-- The custom function is only used when the setting has no configuration
+-- codec that can encode the default.
 withShownDefault :: (a -> String) -> a -> Parser a -> Parser a
 withShownDefault showDefault defaultValue = go
   where
@@ -901,6 +939,7 @@ makeDoubleSwitch truePrefix falsePrefix helpPrefix builders =
             settingEnvVars = Nothing,
             settingConfigVals = Nothing,
             settingDefaultValue = Nothing,
+            settingDocumentedAsDefault = False,
             settingExamples = [],
             settingValueExamples = [],
             settingHidden = True,
@@ -921,6 +960,7 @@ makeDoubleSwitch truePrefix falsePrefix helpPrefix builders =
             settingEnvVars = Nothing,
             settingConfigVals = Nothing,
             settingDefaultValue = Nothing,
+            settingDocumentedAsDefault = False,
             settingExamples = [],
             settingValueExamples = [],
             settingHidden = True,
@@ -944,6 +984,7 @@ makeDoubleSwitch truePrefix falsePrefix helpPrefix builders =
               settingEnvVars = Just ne,
               settingConfigVals = Nothing,
               settingDefaultValue = Nothing,
+              settingDocumentedAsDefault = False,
               settingExamples = [],
               settingValueExamples = [],
               settingHidden = False,
@@ -966,6 +1007,7 @@ makeDoubleSwitch truePrefix falsePrefix helpPrefix builders =
               settingEnvVars = Nothing,
               settingConfigVals = Just ne,
               settingDefaultValue = Nothing,
+              settingDocumentedAsDefault = False,
               settingExamples = [],
               settingValueExamples = settingValueExamples s,
               settingHidden = False,
@@ -986,6 +1028,7 @@ makeDoubleSwitch truePrefix falsePrefix helpPrefix builders =
             settingEnvVars = Nothing,
             settingConfigVals = Nothing,
             settingDefaultValue = Nothing,
+            settingDocumentedAsDefault = False,
             settingExamples = [],
             settingValueExamples = [],
             settingHidden = False,
