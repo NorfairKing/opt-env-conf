@@ -23,7 +23,8 @@ renderYamlFlow = renderValue TopLevel
 
 -- | Where a value is rendered.
 --
--- Inside a flow collection, more characters have a special meaning.
+-- Inside a flow collection, more characters have a special meaning, so a
+-- string that contains one is quoted there.
 data Context
   = TopLevel
   | InFlowCollection
@@ -61,12 +62,12 @@ renderValue context = \case
 -- is a valid double-quoted YAML string.
 renderString :: Context -> Text -> String
 renderString context t =
-  let flowIndicators = case context of
+  let charactersToQuote = case context of
         TopLevel -> ""
         InFlowCollection -> ",[]{}:#"
       readsBackPlainly =
         not (T.null t)
-          && not (T.any (`elem` flowIndicators) t)
+          && not (T.any (`elem` charactersToQuote) t)
           && either (const False) (== String t) (Yaml.decodeEither' (TE.encodeUtf8 t))
    in if readsBackPlainly
         then T.unpack t
