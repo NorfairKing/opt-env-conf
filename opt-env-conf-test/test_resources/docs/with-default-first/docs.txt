@@ -8,7 +8,8 @@ AnyDocsOr
            , setDocDasheds = [ DashedShort 'f' , DashedLong ('f' :| "irst") ]
            , setDocEnvVars = Nothing
            , setDocConfKeys = Nothing
-           , setDocDefault = Nothing
+           , setDocDefault = Just "--first"
+           , setDocDefaultIsSwitch = True
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "first"
@@ -22,9 +23,11 @@ AnyDocsOr
            , setDocDasheds = [ DashedShort 's' , DashedLong ('s' :| "econd") ]
            , setDocEnvVars = Nothing
            , setDocConfKeys = Nothing
-           , setDocDefault = Just "--first"
+           , setDocDefault = Nothing
+           , setDocDefaultIsSwitch = False
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "second"
            })
+  , AnyDocsSingle Nothing
   ]

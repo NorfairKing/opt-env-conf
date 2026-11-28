@@ -11,6 +11,7 @@ AnyDocsAnd
                , setDocEnvVars = Nothing
                , setDocConfKeys = Nothing
                , setDocDefault = Nothing
+               , setDocDefaultIsSwitch = False
                , setDocExamples = []
                , setDocMetavar = Nothing
                , setDocHelp = Just "Example of an enable/disable switch"
@@ -27,6 +28,7 @@ AnyDocsAnd
                , setDocEnvVars = Just ("EXAMPLE" :| [])
                , setDocConfKeys = Nothing
                , setDocDefault = Nothing
+               , setDocDefaultIsSwitch = False
                , setDocExamples = []
                , setDocMetavar = Just "BOOL"
                , setDocHelp = Just "Example of an enable/disable switch"
@@ -46,6 +48,7 @@ AnyDocsAnd
                       ) :|
                         [])
                , setDocDefault = Nothing
+               , setDocDefaultIsSwitch = False
                , setDocExamples = []
                , setDocMetavar = Nothing
                , setDocHelp = Just "Example of an enable/disable switch"

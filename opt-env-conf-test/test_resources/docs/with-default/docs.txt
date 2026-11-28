@@ -9,6 +9,7 @@ AnyDocsOr
            , setDocEnvVars = Nothing
            , setDocConfKeys = Nothing
            , setDocDefault = Nothing
+           , setDocDefaultIsSwitch = False
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "first"
@@ -23,8 +24,10 @@ AnyDocsOr
            , setDocEnvVars = Nothing
            , setDocConfKeys = Nothing
            , setDocDefault = Just "--second"
+           , setDocDefaultIsSwitch = True
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "second"
            })
+  , AnyDocsSingle Nothing
   ]

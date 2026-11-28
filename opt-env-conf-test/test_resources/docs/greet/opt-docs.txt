@@ -8,6 +8,7 @@ AnyDocsAnd
                , optDocTryOption = True
                , optDocDasheds = [ DashedLong ('c' :| "onfig-file") ]
                , optDocDefault = Nothing
+               , optDocDefaultIsSwitch = False
                , optDocExamples = []
                , optDocMetavar = Just "FILE_PATH"
                , optDocHelp = Just "Path to the configuration file"
@@ -22,6 +23,7 @@ AnyDocsAnd
            , optDocDasheds =
                [ DashedShort 'g' , DashedLong ('g' :| "reeting") ]
            , optDocDefault = Just "Hello"
+           , optDocDefaultIsSwitch = False
            , optDocExamples = [ "Greetings" ]
            , optDocMetavar = Just "GREETING"
            , optDocHelp = Just "Greeting to use"
@@ -34,6 +36,7 @@ AnyDocsAnd
            , optDocTryOption = False
            , optDocDasheds = []
            , optDocDefault = Just "\"world\""
+           , optDocDefaultIsSwitch = False
            , optDocExamples = []
            , optDocMetavar = Just "SUBJECT"
            , optDocHelp = Just "Who to greet"
@@ -46,6 +49,7 @@ AnyDocsAnd
            , optDocTryOption = False
            , optDocDasheds = [ DashedShort 'p' , DashedLong ('p' :| "olite") ]
            , optDocDefault = Just "false"
+           , optDocDefaultIsSwitch = False
            , optDocExamples = []
            , optDocMetavar = Just "ANY"
            , optDocHelp = Just "Whether to be polite"

@@ -12,6 +12,7 @@ AnyDocsCommands
                  , optDocTryOption = False
                  , optDocDasheds = []
                  , optDocDefault = Nothing
+                 , optDocDefaultIsSwitch = False
                  , optDocExamples = []
                  , optDocMetavar = Just "STR"
                  , optDocHelp = Just "argument"
@@ -30,6 +31,7 @@ AnyDocsCommands
                      , optDocTryOption = True
                      , optDocDasheds = [ DashedLong ('n' :| "umber") , DashedShort 'n' ]
                      , optDocDefault = Nothing
+                     , optDocDefaultIsSwitch = False
                      , optDocExamples = [ "5" ]
                      , optDocMetavar = Just "INT"
                      , optDocHelp = Just "number"
@@ -43,6 +45,7 @@ AnyDocsCommands
                          , optDocTryOption = False
                          , optDocDasheds = [ DashedLong ('(' :| "enable|disable)-enable") ]
                          , optDocDefault = Nothing
+                         , optDocDefaultIsSwitch = False
                          , optDocExamples = []
                          , optDocMetavar = Nothing
                          , optDocHelp = Just "enable extra"

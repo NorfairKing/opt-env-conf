@@ -8,6 +8,7 @@ AnyDocsAnd
                , optDocTryOption = True
                , optDocDasheds = [ DashedLong ('c' :| "onfig-file") ]
                , optDocDefault = Nothing
+               , optDocDefaultIsSwitch = False
                , optDocExamples = []
                , optDocMetavar = Just "FILE_PATH"
                , optDocHelp = Just "Path to the configuration file"
@@ -27,6 +28,7 @@ AnyDocsAnd
                      , optDocTryOption = True
                      , optDocDasheds = [ DashedLong ('n' :| "ame") ]
                      , optDocDefault = Nothing
+                     , optDocDefaultIsSwitch = False
                      , optDocExamples = [ "john" ]
                      , optDocMetavar = Just "NAME"
                      , optDocHelp = Just "name"

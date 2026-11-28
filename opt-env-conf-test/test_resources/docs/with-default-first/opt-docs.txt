@@ -6,7 +6,8 @@ AnyDocsOr
            , optDocTrySwitch = True
            , optDocTryOption = False
            , optDocDasheds = [ DashedShort 'f' , DashedLong ('f' :| "irst") ]
-           , optDocDefault = Nothing
+           , optDocDefault = Just "--first"
+           , optDocDefaultIsSwitch = True
            , optDocExamples = []
            , optDocMetavar = Nothing
            , optDocHelp = Just "first"
@@ -18,7 +19,8 @@ AnyDocsOr
            , optDocTrySwitch = True
            , optDocTryOption = False
            , optDocDasheds = [ DashedShort 's' , DashedLong ('s' :| "econd") ]
-           , optDocDefault = Just "--first"
+           , optDocDefault = Nothing
+           , optDocDefaultIsSwitch = False
            , optDocExamples = []
            , optDocMetavar = Nothing
            , optDocHelp = Just "second"

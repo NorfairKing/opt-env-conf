@@ -10,6 +10,7 @@ AnyDocsAnd
                , setDocEnvVars = Just ("CONFIG_FILE" :| [])
                , setDocConfKeys = Nothing
                , setDocDefault = Nothing
+               , setDocDefaultIsSwitch = False
                , setDocExamples = []
                , setDocMetavar = Just "FILE_PATH"
                , setDocHelp = Just "Path to the configuration file"
@@ -58,6 +59,7 @@ AnyDocsAnd
                   ) :|
                     [])
            , setDocDefault = Just "{map: {a: {b: 1}}}"
+           , setDocDefaultIsSwitch = False
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "an object with a default and an example"
@@ -85,6 +87,7 @@ AnyDocsAnd
                   ) :|
                     [])
            , setDocDefault = Just "[1, 2, 3]"
+           , setDocDefaultIsSwitch = False
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "a list with a default"
@@ -109,6 +112,7 @@ AnyDocsAnd
                   ) :|
                     [])
            , setDocDefault = Just "5"
+           , setDocDefaultIsSwitch = False
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "a number with a codec that can only decode"
@@ -135,6 +139,7 @@ AnyDocsAnd
                   ) :|
                     [])
            , setDocDefault = Just "some-file.txt"
+           , setDocDefaultIsSwitch = False
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "a text with a default"
@@ -159,6 +164,7 @@ AnyDocsAnd
                   ) :|
                     [])
            , setDocDefault = Just "rounded-square"
+           , setDocDefaultIsSwitch = False
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "a sum type with a default"
@@ -183,6 +189,7 @@ AnyDocsAnd
                   ) :|
                     [])
            , setDocDefault = Just "rounded-square"
+           , setDocDefaultIsSwitch = False
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "a sum type with a default from withDefault"
@@ -210,6 +217,7 @@ AnyDocsAnd
                   ) :|
                     [])
            , setDocDefault = Just "{one: 1, two: 2}"
+           , setDocDefaultIsSwitch = False
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "a map with a default"

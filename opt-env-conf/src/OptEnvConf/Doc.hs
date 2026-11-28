@@ -52,7 +52,7 @@ import qualified Data.List.NonEmpty as NE
 import Data.Maybe
 import qualified Data.Text as T
 import Data.Version
-import OptEnvConf.Args (Dashed (..))
+import OptEnvConf.Args (Dashed (..), renderDashed)
 import OptEnvConf.Output
 import OptEnvConf.Parser
 import OptEnvConf.Setting
@@ -68,6 +68,9 @@ data SetDoc = SetDoc
     setDocEnvVars :: !(Maybe (NonEmpty String)),
     setDocConfKeys :: !(Maybe (NonEmpty (NonEmpty String, JSONSchema))),
     setDocDefault :: !(Maybe String),
+    -- | Whether the default is this switch, rather than a value that this
+    -- setting falls back to.
+    setDocDefaultIsSwitch :: !Bool,
     setDocExamples :: ![String],
     setDocMetavar :: !(Maybe Metavar),
     setDocHelp :: !(Maybe String)
@@ -80,6 +83,9 @@ data OptDoc = OptDoc
     optDocTryOption :: !Bool,
     optDocDasheds :: ![Dashed],
     optDocDefault :: !(Maybe String),
+    -- | Whether the default is this switch, rather than a value that this
+    -- setting falls back to.
+    optDocDefaultIsSwitch :: !Bool,
     optDocExamples :: ![String],
     optDocMetavar :: !(Maybe Metavar),
     optDocHelp :: !(Maybe String)
@@ -204,6 +210,7 @@ settingSetDoc s@Setting {..} = do
           )
           <$> settingConfigVals
   let setDocDefault = settingDocumentedDefault s
+  let setDocDefaultIsSwitch = settingDocumentedAsDefault
   let setDocExamples = settingExamples
   let setDocMetavar = settingMetavar
   let setDocHelp = settingHelp
@@ -215,14 +222,17 @@ settingSetDoc s@Setting {..} = do
 -- configuration file, so that it does not show Haskell syntax, when a
 -- configuration codec can encode it.
 settingDocumentedDefault :: Setting a -> Maybe String
-settingDocumentedDefault Setting {..} = do
-  (a, shown) <- settingDefaultValue
-  let firstEncoder = do
-        configVals <- settingConfigVals
-        listToMaybe $
-          mapMaybe (\ConfigValSetting {..} -> configValSettingEncoder) $
-            NE.toList configVals
-  pure $ maybe shown (\encode -> renderYamlFlow (encode a)) firstEncoder
+settingDocumentedDefault s@Setting {..} =
+  if settingDocumentedAsDefault
+    then renderDashed <$> settingPreferredDashed s
+    else do
+      (a, shown) <- settingDefaultValue
+      let firstEncoder = do
+            configVals <- settingConfigVals
+            listToMaybe $
+              mapMaybe (\ConfigValSetting {..} -> configValSettingEncoder) $
+                NE.toList configVals
+      pure $ maybe shown (\encode -> renderYamlFlow (encode a)) firstEncoder
 
 settingOptDoc :: Setting a -> Maybe OptDoc
 settingOptDoc = settingSetDoc >=> setDocOptDoc
@@ -479,6 +489,7 @@ helpDocs =
           setDocEnvVars = Nothing,
           setDocConfKeys = Nothing,
           setDocDefault = Nothing,
+          setDocDefaultIsSwitch = False,
           setDocExamples = [],
           setDocMetavar = Nothing,
           setDocHelp = Just "Show this help text"
@@ -496,6 +507,7 @@ versionDocs mVersion =
           setDocEnvVars = Nothing,
           setDocConfKeys = Nothing,
           setDocDefault = Nothing,
+          setDocDefaultIsSwitch = False,
           setDocExamples = [],
           setDocMetavar = Nothing,
           setDocHelp = Just $ case mVersion of
@@ -638,6 +650,7 @@ setDocOptDoc SetDoc {..} = do
       optDocTryOption = setDocTryOption
       optDocDasheds = setDocDasheds
       optDocDefault = setDocDefault
+      optDocDefaultIsSwitch = setDocDefaultIsSwitch
       optDocExamples = setDocExamples
       optDocMetavar = setDocMetavar
       optDocHelp = setDocHelp
@@ -678,7 +691,7 @@ renderShortOptDocs progname = unwordsChunks . (\cs -> [[progNameChunk progname],
           Nothing -> Nothing
           Just OptDoc {..} ->
             Just
-              $ ( if isJust optDocDefault
+              $ ( if isJust optDocDefault && not optDocDefaultIsSwitch
                     then bracketise
                     else id
                 )

@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.17.1.0] - 2026-11-28
+## [0.18.0.0] - 2026-11-28
 
 ### Changed
 
@@ -9,6 +9,12 @@
   on one line, instead of with `show` or a custom function.
   A default of a setting without a configuration codec that can encode it is
   shown as before.
+* Documentation shows a default from `withDefault` that one of the parser's
+  alternative switches switches to as that switch, like `--all`, at that
+  switch.
+* `Setting` has a new field `settingDocumentedAsDefault`, and `SetDoc` and
+  `OptDoc` have new fields `setDocDefaultIsSwitch` and
+  `optDocDefaultIsSwitch`.
 
 ### Deprecated
 

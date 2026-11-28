@@ -8,6 +8,7 @@ AnyDocsAnd
                , optDocTryOption = True
                , optDocDasheds = [ DashedLong ('i' :| "nt") ]
                , optDocDefault = Nothing
+               , optDocDefaultIsSwitch = False
                , optDocExamples = []
                , optDocMetavar = Just "INT"
                , optDocHelp = Just "int or string"
@@ -20,6 +21,7 @@ AnyDocsAnd
                , optDocTryOption = True
                , optDocDasheds = [ DashedLong ('s' :| "tring") ]
                , optDocDefault = Nothing
+               , optDocDefaultIsSwitch = False
                , optDocExamples = []
                , optDocMetavar = Just "STR"
                , optDocHelp = Just "int or string"
@@ -34,6 +36,7 @@ AnyDocsAnd
                , optDocTryOption = False
                , optDocDasheds = [ DashedLong ('[' :| "no-]other") ]
                , optDocDefault = Nothing
+               , optDocDefaultIsSwitch = False
                , optDocExamples = []
                , optDocMetavar = Nothing
                , optDocHelp = Just "int or string"

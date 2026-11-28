@@ -1007,6 +1007,24 @@ spec = do
           ([], False)
         ]
 
+      -- withDefault documents this default as a switch that is not the last
+      -- alternative
+      argParseSpecs
+        ( withDefault
+            'a'
+            ( choice
+                [ setting [switch 'a', long "a"],
+                  setting [switch 'b', long "b"],
+                  setting [switch 'c', long "c"]
+                ]
+            )
+        )
+        [ (["--a"], 'a'),
+          (["--b"], 'b'),
+          (["--c"], 'c'),
+          ([], 'a')
+        ]
+
 argParseSpecs :: (HasCallStack) => (Show a, Eq a) => Parser a -> [([String], a)] -> Spec
 argParseSpecs p table = withFrozenCallStack $ mapM_ (\(args, result) -> argParseSpec args p result) table
 
