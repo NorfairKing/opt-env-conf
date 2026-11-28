@@ -1,5 +1,5 @@
 name: opt-env-conf
-version: '0.17.0.0'
+version: '0.18.0.0'
 github: "NorfairKing/opt-env-conf"
 copyright: ! 'Copyright: (c) 2024-2025 Tom Sydney Kerckhove'
 license: LGPL-3
@@ -36,6 +36,7 @@ library:
   - validity
   - validity-text
   - validity-containers
+  - yaml
   when:
     - condition: "!os(windows)"
       dependencies:

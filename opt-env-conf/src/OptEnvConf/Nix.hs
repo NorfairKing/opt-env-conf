@@ -81,7 +81,7 @@ parserNixOptions = go
                               (T.pack <$> settingHelp s)
                           documentedDefault :: Maybe JSON.Value
                           documentedDefault = do
-                            (a, shown) <- settingDefaultValue s
+                            (a, shownDefault) <- settingDefaultValue s
                             case configValSettingEncoder of
                               Just encode -> pure (encode a)
                               -- A codec that can only decode can still
@@ -90,7 +90,7 @@ parserNixOptions = go
                               -- or a string.
                               -- What else it shows as is Haskell, not Nix.
                               Nothing -> do
-                                v <- JSON.decodeStrictText (T.pack shown)
+                                v <- JSON.decodeStrictText (T.pack (shownDefaultString shownDefault))
                                 _ <- JSON.parseMaybe (parseJSONVia configValSettingCodec) v
                                 pure v
                           optionExampleValue :: Maybe JSON.Value

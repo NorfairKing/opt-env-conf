@@ -84,7 +84,7 @@ AnyDocsAnd
                          ])
                   ) :|
                     [])
-           , setDocDefault = Just "[1,2,3]"
+           , setDocDefault = Just "[1, 2, 3]"
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "a list with a default"
@@ -112,5 +112,106 @@ AnyDocsAnd
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "a number with a codec that can only decode"
+           })
+  , AnyDocsSingle
+      (Just
+         SetDoc
+           { setDocTryArgument = False
+           , setDocTrySwitch = False
+           , setDocTryOption = False
+           , setDocDasheds = []
+           , setDocEnvVars = Nothing
+           , setDocConfKeys =
+               Just
+                 (( "text" :| []
+                  , AnyOfSchema
+                      (NullSchema :|
+                         [ StringSchema
+                             StringBounds
+                               { stringBoundsMinLength = Nothing
+                               , stringBoundsMaxLength = Nothing
+                               }
+                         ])
+                  ) :|
+                    [])
+           , setDocDefault = Just "some-file.txt"
+           , setDocExamples = []
+           , setDocMetavar = Nothing
+           , setDocHelp = Just "a text with a default"
+           })
+  , AnyDocsSingle
+      (Just
+         SetDoc
+           { setDocTryArgument = False
+           , setDocTrySwitch = False
+           , setDocTryOption = False
+           , setDocDasheds = []
+           , setDocEnvVars = Nothing
+           , setDocConfKeys =
+               Just
+                 (( "shape" :| []
+                  , AnyOfSchema
+                      (NullSchema :|
+                         [ OneOfSchema
+                             (ValueSchema (String "circle") :|
+                                [ ValueSchema (String "rounded-square") ])
+                         ])
+                  ) :|
+                    [])
+           , setDocDefault = Just "rounded-square"
+           , setDocExamples = []
+           , setDocMetavar = Nothing
+           , setDocHelp = Just "a sum type with a default"
+           })
+  , AnyDocsSingle
+      (Just
+         SetDoc
+           { setDocTryArgument = False
+           , setDocTrySwitch = False
+           , setDocTryOption = False
+           , setDocDasheds = []
+           , setDocEnvVars = Nothing
+           , setDocConfKeys =
+               Just
+                 (( "shape-with-default" :| []
+                  , AnyOfSchema
+                      (NullSchema :|
+                         [ OneOfSchema
+                             (ValueSchema (String "circle") :|
+                                [ ValueSchema (String "rounded-square") ])
+                         ])
+                  ) :|
+                    [])
+           , setDocDefault = Just "rounded-square"
+           , setDocExamples = []
+           , setDocMetavar = Nothing
+           , setDocHelp = Just "a sum type with a default from withDefault"
+           })
+  , AnyDocsSingle
+      (Just
+         SetDoc
+           { setDocTryArgument = False
+           , setDocTrySwitch = False
+           , setDocTryOption = False
+           , setDocDasheds = []
+           , setDocEnvVars = Nothing
+           , setDocConfKeys =
+               Just
+                 (( "map" :| []
+                  , AnyOfSchema
+                      (NullSchema :|
+                         [ MapSchema
+                             (IntegerSchema
+                                Bounds
+                                  { boundsLower = Just (-9223372036854775808)
+                                  , boundsUpper = Just 9223372036854775807
+                                  })
+                         ])
+                  ) :|
+                    [])
+           , setDocDefault = Just "{one: 1, two: 2}"
+           , setDocExamples = []
+           , setDocMetavar = Nothing
+           , setDocHelp = Just "a map with a default"
            })
   ]

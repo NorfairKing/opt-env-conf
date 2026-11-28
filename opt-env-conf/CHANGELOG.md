@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.18.0.0] - 2026-11-28
+
+### Changed
+
+* Documentation shows a default value from `value` or `withDefault` the way
+  it would be written in a configuration file, rendered by the setting's
+  configuration codec as YAML on one line, instead of with `show`.
+  A default from `valueWithShown` or `withShownDefault`, or of a setting
+  without a configuration codec that can encode, is shown as before.
+* `settingDefaultValue` records whether the default was shown with `show`,
+  with the new `ShownDefault` type.
+
 ## [0.17.0.0] - 2026-11-16
 
 ### Added

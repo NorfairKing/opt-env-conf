@@ -56,6 +56,7 @@ import OptEnvConf.Args (Dashed (..))
 import OptEnvConf.Output
 import OptEnvConf.Parser
 import OptEnvConf.Setting
+import OptEnvConf.YamlFlow
 import Text.Colour
 import Text.Colour.Layout
 
@@ -189,7 +190,7 @@ withoutHiddenDocs :: AnyDocs (Maybe a) -> AnyDocs a
 withoutHiddenDocs = mapMaybeDocs id
 
 settingSetDoc :: Setting a -> Maybe SetDoc
-settingSetDoc Setting {..} = do
+settingSetDoc s@Setting {..} = do
   guard $ not settingHidden
   let setDocDasheds = settingDasheds
   let setDocTryArgument = settingTryArgument
@@ -202,11 +203,29 @@ settingSetDoc Setting {..} = do
               (configValSettingPath, jsonSchemaVia configValSettingCodec)
           )
           <$> settingConfigVals
-  let setDocDefault = snd <$> settingDefaultValue
+  let setDocDefault = settingDocumentedDefault s
   let setDocExamples = settingExamples
   let setDocMetavar = settingMetavar
   let setDocHelp = settingHelp
   pure SetDoc {..}
+
+-- | How documentation shows the default value of a setting
+--
+-- A default that was shown with 'show' is shown the way it would be written
+-- in a configuration file instead, when a configuration codec can encode it,
+-- so that documentation does not show Haskell syntax.
+settingDocumentedDefault :: Setting a -> Maybe String
+settingDocumentedDefault Setting {..} = do
+  (a, shownDefault) <- settingDefaultValue
+  let firstEncoder = do
+        configVals <- settingConfigVals
+        listToMaybe $
+          mapMaybe (\ConfigValSetting {..} -> configValSettingEncoder) $
+            NE.toList configVals
+  pure $ case shownDefault of
+    ShownDefaultExplicit shown -> shown
+    ShownDefaultViaShow shown ->
+      maybe shown (\encode -> renderYamlFlow (encode a)) firstEncoder
 
 settingOptDoc :: Setting a -> Maybe OptDoc
 settingOptDoc = settingSetDoc >=> setDocOptDoc

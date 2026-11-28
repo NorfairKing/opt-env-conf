@@ -14,7 +14,7 @@ AnyDocsAnd
                    ])
             ) :|
               []
-        , confDocDefault = Just "\"Hello\""
+        , confDocDefault = Just "Hello"
         , confDocExamples = [ "Greetings" ]
         , confDocHelp = Just "Greeting to use"
         }
@@ -23,7 +23,7 @@ AnyDocsAnd
         { confDocKeys =
             ( "polite" :| [] , AnyOfSchema (NullSchema :| [ BoolSchema ]) ) :|
               []
-        , confDocDefault = Just "False"
+        , confDocDefault = Just "false"
         , confDocExamples = []
         , confDocHelp = Just "Whether to be polite"
         }
