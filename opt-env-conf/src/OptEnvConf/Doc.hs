@@ -211,21 +211,18 @@ settingSetDoc s@Setting {..} = do
 
 -- | How documentation shows the default value of a setting
 --
--- A default that was shown with 'show' is shown the way it would be written
--- in a configuration file instead, when a configuration codec can encode it,
--- so that documentation does not show Haskell syntax.
+-- Documentation shows a default the way it would be written in a
+-- configuration file, so that it does not show Haskell syntax, when a
+-- configuration codec can encode it.
 settingDocumentedDefault :: Setting a -> Maybe String
 settingDocumentedDefault Setting {..} = do
-  (a, shownDefault) <- settingDefaultValue
+  (a, shown) <- settingDefaultValue
   let firstEncoder = do
         configVals <- settingConfigVals
         listToMaybe $
           mapMaybe (\ConfigValSetting {..} -> configValSettingEncoder) $
             NE.toList configVals
-  pure $ case shownDefault of
-    ShownDefaultExplicit shown -> shown
-    ShownDefaultViaShow shown ->
-      maybe shown (\encode -> renderYamlFlow (encode a)) firstEncoder
+  pure $ maybe shown (\encode -> renderYamlFlow (encode a)) firstEncoder
 
 settingOptDoc :: Setting a -> Maybe OptDoc
 settingOptDoc = settingSetDoc >=> setDocOptDoc

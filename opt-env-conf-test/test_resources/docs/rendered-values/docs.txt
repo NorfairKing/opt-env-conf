@@ -57,7 +57,7 @@ AnyDocsAnd
                          ])
                   ) :|
                     [])
-           , setDocDefault = Just "the default big configuration"
+           , setDocDefault = Just "{map: {a: {b: 1}}}"
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "an object with a default and an example"

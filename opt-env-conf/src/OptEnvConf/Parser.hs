@@ -540,15 +540,17 @@ someNonEmpty = ParserSome mLoc
 --
 -- Documentation shows the default like 'value' does.
 withDefault :: (Show a) => a -> Parser a -> Parser a
-withDefault defaultValue = withDefaultShownAs (ShownDefaultViaShow (show defaultValue)) defaultValue
+withDefault = withShownDefault show
+
+{-# DEPRECATED withShownDefault "Use 'withDefault' instead. Documentation shows a default the way it would be written in a configuration file, so a custom function to show it is no longer needed." #-}
 
 -- | Like 'withDefault' but lets you specfiy how to show the default value
 -- yourself.
+--
+-- The custom function is only used when the setting has no configuration
+-- codec that can encode the default.
 withShownDefault :: (a -> String) -> a -> Parser a -> Parser a
-withShownDefault showDefault defaultValue = withDefaultShownAs (ShownDefaultExplicit (showDefault defaultValue)) defaultValue
-
-withDefaultShownAs :: ShownDefault -> a -> Parser a -> Parser a
-withDefaultShownAs shownDefault defaultValue = go
+withShownDefault showDefault defaultValue = go
   where
     go p =
       let p' = p <|> pure defaultValue
@@ -565,7 +567,7 @@ withDefaultShownAs shownDefault defaultValue = go
             ParserCommands {} -> p'
             ParserWithConfig {} -> p'
             ParserSetting mLoc s -> case settingDefaultValue s of
-              Nothing -> ParserSetting mLoc $ s {settingDefaultValue = Just (defaultValue, shownDefault)}
+              Nothing -> ParserSetting mLoc $ s {settingDefaultValue = Just (defaultValue, showDefault defaultValue)}
               Just _ -> p
 
 -- | Try a list of parsers in order
