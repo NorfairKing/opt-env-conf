@@ -14,7 +14,7 @@ AnyDocsAnd
                    ])
             ) :|
               []
-        , confDocDefault = Just "Hello"
+        , confDocDefault = Just "\"Hello\""
         , confDocExamples = [ "Greetings" ]
         , confDocHelp = Just "Greeting to use"
         }

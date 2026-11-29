@@ -16,6 +16,7 @@ AnyDocsAnd
                      , setDocEnvVars = Nothing
                      , setDocConfKeys = Nothing
                      , setDocDefault = Nothing
+                     , setDocConfDefault = Nothing
                      , setDocExamples = []
                      , setDocMetavar = Just "STR"
                      , setDocHelp = Just "argument"
@@ -48,6 +49,7 @@ AnyDocsAnd
                                 ) :|
                                   [])
                          , setDocDefault = Nothing
+                         , setDocConfDefault = Nothing
                          , setDocExamples = [ "5" ]
                          , setDocMetavar = Just "INT"
                          , setDocHelp = Just "number"
@@ -63,6 +65,7 @@ AnyDocsAnd
                              , setDocEnvVars = Nothing
                              , setDocConfKeys = Nothing
                              , setDocDefault = Nothing
+                             , setDocConfDefault = Nothing
                              , setDocExamples = []
                              , setDocMetavar = Nothing
                              , setDocHelp = Just "enable extra"
@@ -79,6 +82,7 @@ AnyDocsAnd
                              , setDocEnvVars = Just ("ENABLE" :| [])
                              , setDocConfKeys = Nothing
                              , setDocDefault = Nothing
+                             , setDocConfDefault = Nothing
                              , setDocExamples = []
                              , setDocMetavar = Just "BOOL"
                              , setDocHelp = Just "enable extra"
@@ -98,6 +102,7 @@ AnyDocsAnd
                                     ) :|
                                       [])
                              , setDocDefault = Nothing
+                             , setDocConfDefault = Nothing
                              , setDocExamples = []
                              , setDocMetavar = Nothing
                              , setDocHelp = Just "enable extra"

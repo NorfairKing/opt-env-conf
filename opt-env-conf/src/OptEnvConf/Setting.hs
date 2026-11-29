@@ -489,9 +489,10 @@ name s =
 --
 -- Multiple 'value's override eachother.
 --
--- Documentation shows the default the way it would be written in a
--- configuration file, when the setting has a configuration codec that can
--- encode it, and with 'show' otherwise.
+-- Configuration documentation shows the default the way it would be written
+-- in a configuration file, when the setting has a configuration codec that can
+-- encode it.
+-- Other documentation shows it with 'show'.
 --
 -- API Note: @default@ is not a valid identifier in Haskell.
 -- I'd also have preferred @default@ instead.
@@ -500,11 +501,10 @@ value = valueWithShown show
 
 -- | Set the default value, along with version of it shown by a custom function.
 --
--- The custom function is only used when the setting has no configuration
--- codec that can encode the default.
+-- Configuration documentation does not use the custom function when the
+-- setting has a configuration codec that can encode the default.
 valueWithShown :: (a -> String) -> a -> Builder a
 valueWithShown show' a = Builder [BuildSetDefault a (show' a)]
-{-# DEPRECATED valueWithShown "Use 'value' instead. Documentation shows a default the way it would be written in a configuration file, so a custom function to show it is no longer needed." #-}
 
 -- | Provide an example value for documentation.
 --

@@ -9,6 +9,7 @@ AnyDocsOr
            , setDocEnvVars = Nothing
            , setDocConfKeys = Nothing
            , setDocDefault = Nothing
+           , setDocConfDefault = Nothing
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "first"
@@ -23,6 +24,7 @@ AnyDocsOr
            , setDocEnvVars = Nothing
            , setDocConfKeys = Nothing
            , setDocDefault = Just "Second"
+           , setDocConfDefault = Just "Second"
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "second"

@@ -10,6 +10,7 @@ AnyDocsAnd
                , setDocEnvVars = Just ("GREET_CONFIG_FILE" :| [])
                , setDocConfKeys = Nothing
                , setDocDefault = Nothing
+               , setDocConfDefault = Nothing
                , setDocExamples = []
                , setDocMetavar = Just "FILE_PATH"
                , setDocHelp = Just "Path to the configuration file"
@@ -38,7 +39,8 @@ AnyDocsAnd
                          ])
                   ) :|
                     [])
-           , setDocDefault = Just "Hello"
+           , setDocDefault = Just "\"Hello\""
+           , setDocConfDefault = Just "\"Hello\""
            , setDocExamples = [ "Greetings" ]
            , setDocMetavar = Just "GREETING"
            , setDocHelp = Just "Greeting to use"
@@ -53,6 +55,7 @@ AnyDocsAnd
            , setDocEnvVars = Nothing
            , setDocConfKeys = Nothing
            , setDocDefault = Just "\"world\""
+           , setDocConfDefault = Just "\"world\""
            , setDocExamples = []
            , setDocMetavar = Just "SUBJECT"
            , setDocHelp = Just "Who to greet"
@@ -69,7 +72,8 @@ AnyDocsAnd
                Just
                  (( "polite" :| [] , AnyOfSchema (NullSchema :| [ BoolSchema ]) ) :|
                     [])
-           , setDocDefault = Just "false"
+           , setDocDefault = Just "False"
+           , setDocConfDefault = Just "false"
            , setDocExamples = []
            , setDocMetavar = Just "ANY"
            , setDocHelp = Just "Whether to be polite"

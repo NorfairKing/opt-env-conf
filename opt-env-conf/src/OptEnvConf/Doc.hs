@@ -46,17 +46,18 @@ where
 import Autodocodec.Schema
 import Autodocodec.Yaml.Schema
 import Control.Monad
+import Data.Aeson.Text (encodeToLazyText)
 import Data.List (intercalate, intersperse)
 import Data.List.NonEmpty (NonEmpty (..))
 import qualified Data.List.NonEmpty as NE
 import Data.Maybe
 import qualified Data.Text as T
+import qualified Data.Text.Lazy as TL
 import Data.Version
 import OptEnvConf.Args (Dashed (..))
 import OptEnvConf.Output
 import OptEnvConf.Parser
 import OptEnvConf.Setting
-import OptEnvConf.YamlFlow
 import Text.Colour
 import Text.Colour.Layout
 
@@ -68,6 +69,8 @@ data SetDoc = SetDoc
     setDocEnvVars :: !(Maybe (NonEmpty String)),
     setDocConfKeys :: !(Maybe (NonEmpty (NonEmpty String, JSONSchema))),
     setDocDefault :: !(Maybe String),
+    -- | The default as it would be written in a configuration file
+    setDocConfDefault :: !(Maybe String),
     setDocExamples :: ![String],
     setDocMetavar :: !(Maybe Metavar),
     setDocHelp :: !(Maybe String)
@@ -203,26 +206,32 @@ settingSetDoc s@Setting {..} = do
               (configValSettingPath, jsonSchemaVia configValSettingCodec)
           )
           <$> settingConfigVals
-  let setDocDefault = settingDocumentedDefault s
+  let setDocDefault = snd <$> settingDefaultValue
+  let setDocConfDefault = settingConfDefault s
   let setDocExamples = settingExamples
   let setDocMetavar = settingMetavar
   let setDocHelp = settingHelp
   pure SetDoc {..}
 
--- | How documentation shows the default value of a setting
+-- | How configuration documentation shows the default value of a setting
 --
--- Documentation shows a default the way it would be written in a
--- configuration file, so that it does not show Haskell syntax, when a
--- configuration codec can encode it.
-settingDocumentedDefault :: Setting a -> Maybe String
-settingDocumentedDefault Setting {..} = do
+-- The default is encoded with the setting's configuration codec, when it can
+-- encode it, so that it is shown the way it would be written in a
+-- configuration file instead of in Haskell syntax.
+-- It is rendered as JSON on one line, because that is valid both in a JSON and
+-- in a YAML configuration file, and fits in tables.
+--
+-- The way that options and environment variables are parsed cannot be
+-- inverted, so their documentation uses the shown default instead.
+settingConfDefault :: Setting a -> Maybe String
+settingConfDefault Setting {..} = do
   (a, shown) <- settingDefaultValue
   let firstEncoder = do
         configVals <- settingConfigVals
         listToMaybe $
           mapMaybe (\ConfigValSetting {..} -> configValSettingEncoder) $
             NE.toList configVals
-  pure $ maybe shown (\encode -> renderYamlFlow (encode a)) firstEncoder
+  pure $ maybe shown (TL.unpack . encodeToLazyText . ($ a)) firstEncoder
 
 settingOptDoc :: Setting a -> Maybe OptDoc
 settingOptDoc = settingSetDoc >=> setDocOptDoc
@@ -479,6 +488,7 @@ helpDocs =
           setDocEnvVars = Nothing,
           setDocConfKeys = Nothing,
           setDocDefault = Nothing,
+          setDocConfDefault = Nothing,
           setDocExamples = [],
           setDocMetavar = Nothing,
           setDocHelp = Just "Show this help text"
@@ -496,6 +506,7 @@ versionDocs mVersion =
           setDocEnvVars = Nothing,
           setDocConfKeys = Nothing,
           setDocDefault = Nothing,
+          setDocConfDefault = Nothing,
           setDocExamples = [],
           setDocMetavar = Nothing,
           setDocHelp = Just $ case mVersion of
@@ -801,7 +812,7 @@ docsToConfDocs = mapMaybeDocs (>>= setDocConfDoc)
 setDocConfDoc :: SetDoc -> Maybe ConfDoc
 setDocConfDoc SetDoc {..} = do
   confDocKeys <- setDocConfKeys
-  let confDocDefault = setDocDefault
+  let confDocDefault = setDocConfDefault
   let confDocExamples = setDocExamples
   let confDocHelp = setDocHelp
   pure ConfDoc {..}

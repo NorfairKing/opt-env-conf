@@ -29,13 +29,13 @@ rendered-values [--config-file FILE_PATH]
             <integer> # 64 bit signed integer
       sub: # optional
         <string>
-  default: {map: {a: {b: 1}}}
+  default: the default big configuration
 
   a list with a default
   config:
     list: # or null
       - <integer> # 64 bit signed integer
-  default: [1, 2, 3]
+  default: [1,2,3]
 
   a number with a codec that can only decode
   config:
@@ -47,7 +47,7 @@ rendered-values [--config-file FILE_PATH]
   config:
     text: # or null
       <string>
-  default: some-file.txt
+  default: "some-file.txt"
 
   a sum type with a default
   config:
@@ -56,7 +56,7 @@ rendered-values [--config-file FILE_PATH]
       [ circle
       , rounded-square
       ]
-  default: rounded-square
+  default: ShapeRoundedSquare
 
   a sum type with a default from withDefault
   config:
@@ -65,14 +65,14 @@ rendered-values [--config-file FILE_PATH]
       [ circle
       , rounded-square
       ]
-  default: rounded-square
+  default: ShapeRoundedSquare
 
   a map with a default
   config:
     map: # or null
       <key>: 
         <integer> # 64 bit signed integer
-  default: {one: 1, two: 2}
+  default: fromList [("one",1),("two",2)]
 
 .Sh OPTIONS
   -h|--help     Show this help text              
@@ -84,7 +84,7 @@ rendered-values [--config-file FILE_PATH]
 
 .Sh CONFIGURATION VALUES
   an object with a default and an example
-  default: {map: {a: {b: 1}}}
+  default: {"map":{"a":{"b":1}}}
   big:
     # or null
     # BigConfig
@@ -95,7 +95,7 @@ rendered-values [--config-file FILE_PATH]
     sub: # optional
       <string>
   a list with a default
-  default: [1, 2, 3]
+  default: [1,2,3]
   list:
     # or null
     - <integer> # 64 bit signed integer
@@ -105,12 +105,12 @@ rendered-values [--config-file FILE_PATH]
     # or null
     <integer> # 64 bit unsigned integer
   a text with a default
-  default: some-file.txt
+  default: "some-file.txt"
   text:
     # or null
     <string>
   a sum type with a default
-  default: rounded-square
+  default: "rounded-square"
   shape:
     # or null
     # one of
@@ -118,7 +118,7 @@ rendered-values [--config-file FILE_PATH]
     , rounded-square
     ]
   a sum type with a default from withDefault
-  default: rounded-square
+  default: "rounded-square"
   shape-with-default:
     # or null
     # one of
@@ -126,7 +126,7 @@ rendered-values [--config-file FILE_PATH]
     , rounded-square
     ]
   a map with a default
-  default: {one: 1, two: 2}
+  default: {"one":1,"two":2}
   map:
     # or null
     <key>: 

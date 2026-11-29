@@ -17,7 +17,7 @@
   config:
     [37mexample.log-level[m: # [32mor null[m
       [33m<string>[m
-  default: [33mDEBUG[m
+  default: [33m"DEBUG"[m
 
   [34mbase directory for items[m
   option: [37m-b[m[36m|[m[37m--base[m [33mDIRECTORY_PATH[m
@@ -87,23 +87,23 @@
       [33mSTR[m [34mThe item identifier of the item to update[m
       [33mSTR[m [34mThe contents of the item to update[m       
   [35mdelete[m [34mDelete[m
-  [37m--log-level[m [34mminimal severity of log messages[m default: [33mDEBUG[m
+  [37m--log-level[m [34mminimal severity of log messages[m default: [33m"DEBUG"[m
   [37m-b[m[36m|[m[37m--base[m [34mbase directory for items[m
   [37m--payment-public-key[m [34mPublic key[m
   [37m--payment-secret-key[m [34mSecret key[m
   [37m--payment-currency[m   [34mCurrency[m  
 
 [36mEnvironment Variables[m:
-  [37mCONFIG_FILE[m [33mFILE_PATH[m                        [34mPath to the configuration file[m                   
-  [37mEXAMPLE_LOG_LEVEL[m [33mLOG_LEVEL[m                  [34mminimal severity of log messages[m   default: [33mDEBUG[m
-  [37mCACHE_DIRECTORY[m [33mDIRECTORY_PATH[m               [34mcache directory[m                                  
-  [37mEXAMPLE_PAYMENT_PUBLIC_KEY[m [33mPUBLIC_KEY[m        [34mPublic key[m                                       
-  [37mEXAMPLE_PAYMENT_SECRET_KEY[m [33mSECRET_KEY_FILE[m   [34mSecret key[m                                       
-  [37mEXAMPLE_PAYMENT_CURRENCY[m [33mCURRENCY[m            [34mCurrency[m                                         
+  [37mCONFIG_FILE[m [33mFILE_PATH[m                        [34mPath to the configuration file[m                     
+  [37mEXAMPLE_LOG_LEVEL[m [33mLOG_LEVEL[m                  [34mminimal severity of log messages[m   default: [33m"DEBUG"[m
+  [37mCACHE_DIRECTORY[m [33mDIRECTORY_PATH[m               [34mcache directory[m                                    
+  [37mEXAMPLE_PAYMENT_PUBLIC_KEY[m [33mPUBLIC_KEY[m        [34mPublic key[m                                         
+  [37mEXAMPLE_PAYMENT_SECRET_KEY[m [33mSECRET_KEY_FILE[m   [34mSecret key[m                                         
+  [37mEXAMPLE_PAYMENT_CURRENCY[m [33mCURRENCY[m            [34mCurrency[m                                           
 
 [36mConfiguration Values[m:
   [34mminimal severity of log messages[m
-  default: [33mDEBUG[m
+  default: [33m"DEBUG"[m
   [37mexample.log-level[m:
     # [32mor null[m
     [33m<string>[m

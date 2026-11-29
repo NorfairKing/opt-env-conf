@@ -1,5 +1,5 @@
   [34mGreeting to use[m
-  default: [33mHello[m
+  default: [33m"Hello"[m
   example: [33mGreetings[m
   [37mgreeting[m:
     # [32mor null[m

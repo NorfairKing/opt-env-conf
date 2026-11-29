@@ -12,7 +12,7 @@ AnyDocsAnd
   , AnyDocsSingle
       EnvDoc
         { envDocVars = "GREET_GREETING" :| []
-        , envDocDefault = Just "Hello"
+        , envDocDefault = Just "\"Hello\""
         , envDocExamples = [ "Greetings" ]
         , envDocMetavar = Just "GREETING"
         , envDocHelp = Just "Greeting to use"
@@ -20,7 +20,7 @@ AnyDocsAnd
   , AnyDocsSingle
       EnvDoc
         { envDocVars = "GREET_POLITE" :| []
-        , envDocDefault = Just "false"
+        , envDocDefault = Just "False"
         , envDocExamples = []
         , envDocMetavar = Just "ANY"
         , envDocHelp = Just "Whether to be polite"

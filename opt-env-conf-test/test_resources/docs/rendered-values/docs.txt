@@ -10,6 +10,7 @@ AnyDocsAnd
                , setDocEnvVars = Just ("CONFIG_FILE" :| [])
                , setDocConfKeys = Nothing
                , setDocDefault = Nothing
+               , setDocConfDefault = Nothing
                , setDocExamples = []
                , setDocMetavar = Just "FILE_PATH"
                , setDocHelp = Just "Path to the configuration file"
@@ -57,7 +58,8 @@ AnyDocsAnd
                          ])
                   ) :|
                     [])
-           , setDocDefault = Just "{map: {a: {b: 1}}}"
+           , setDocDefault = Just "the default big configuration"
+           , setDocConfDefault = Just "{\"map\":{\"a\":{\"b\":1}}}"
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "an object with a default and an example"
@@ -84,7 +86,8 @@ AnyDocsAnd
                          ])
                   ) :|
                     [])
-           , setDocDefault = Just "[1, 2, 3]"
+           , setDocDefault = Just "[1,2,3]"
+           , setDocConfDefault = Just "[1,2,3]"
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "a list with a default"
@@ -109,6 +112,7 @@ AnyDocsAnd
                   ) :|
                     [])
            , setDocDefault = Just "5"
+           , setDocConfDefault = Just "5"
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "a number with a codec that can only decode"
@@ -134,7 +138,8 @@ AnyDocsAnd
                          ])
                   ) :|
                     [])
-           , setDocDefault = Just "some-file.txt"
+           , setDocDefault = Just "\"some-file.txt\""
+           , setDocConfDefault = Just "\"some-file.txt\""
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "a text with a default"
@@ -158,7 +163,8 @@ AnyDocsAnd
                          ])
                   ) :|
                     [])
-           , setDocDefault = Just "rounded-square"
+           , setDocDefault = Just "ShapeRoundedSquare"
+           , setDocConfDefault = Just "\"rounded-square\""
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "a sum type with a default"
@@ -182,7 +188,8 @@ AnyDocsAnd
                          ])
                   ) :|
                     [])
-           , setDocDefault = Just "rounded-square"
+           , setDocDefault = Just "ShapeRoundedSquare"
+           , setDocConfDefault = Just "\"rounded-square\""
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "a sum type with a default from withDefault"
@@ -209,7 +216,8 @@ AnyDocsAnd
                          ])
                   ) :|
                     [])
-           , setDocDefault = Just "{one: 1, two: 2}"
+           , setDocDefault = Just "fromList [(\"one\",1),(\"two\",2)]"
+           , setDocConfDefault = Just "{\"one\":1,\"two\":2}"
            , setDocExamples = []
            , setDocMetavar = Nothing
            , setDocHelp = Just "a map with a default"

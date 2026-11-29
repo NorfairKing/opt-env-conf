@@ -542,13 +542,11 @@ someNonEmpty = ParserSome mLoc
 withDefault :: (Show a) => a -> Parser a -> Parser a
 withDefault = withShownDefault show
 
-{-# DEPRECATED withShownDefault "Use 'withDefault' instead. Documentation shows a default the way it would be written in a configuration file, so a custom function to show it is no longer needed." #-}
-
 -- | Like 'withDefault' but lets you specfiy how to show the default value
 -- yourself.
 --
--- The custom function is only used when the setting has no configuration
--- codec that can encode the default.
+-- Configuration documentation does not use the custom function when the
+-- setting has a configuration codec that can encode the default.
 withShownDefault :: (a -> String) -> a -> Parser a -> Parser a
 withShownDefault showDefault defaultValue = go
   where

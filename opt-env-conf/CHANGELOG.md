@@ -1,21 +1,16 @@
 # Changelog
 
-## [0.17.1.0] - 2026-11-28
+## [0.18.0.0] - 2026-11-29
 
 ### Changed
 
-* Documentation shows a default value the way it would be written in a
-  configuration file, rendered by the setting's configuration codec as YAML
-  on one line, instead of with `show` or a custom function.
+* Configuration documentation shows a default value the way it would be
+  written in a configuration file, encoded by the setting's configuration
+  codec as JSON on one line, instead of with `show` or a custom function.
   A default of a setting without a configuration codec that can encode it is
   shown as before.
-
-### Deprecated
-
-* `valueWithShown` and `withShownDefault`, because documentation no longer
-  uses their custom function when a configuration codec can encode the
-  default.
-  Use `value` and `withDefault` instead.
+  Documentation of options and environment variables shows defaults as before.
+* `SetDoc` has a new field `setDocConfDefault`.
 
 ## [0.17.0.0] - 2026-11-16
 

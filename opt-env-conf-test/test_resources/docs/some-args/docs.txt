@@ -9,6 +9,7 @@ AnyDocsAnd
            , setDocEnvVars = Nothing
            , setDocConfKeys = Nothing
            , setDocDefault = Nothing
+           , setDocConfDefault = Nothing
            , setDocExamples = []
            , setDocMetavar = Just "ARGUMENT"
            , setDocHelp = Just "Argument"
@@ -24,6 +25,7 @@ AnyDocsAnd
                , setDocEnvVars = Nothing
                , setDocConfKeys = Nothing
                , setDocDefault = Nothing
+               , setDocConfDefault = Nothing
                , setDocExamples = []
                , setDocMetavar = Just "ARGUMENT"
                , setDocHelp = Just "Argument"
