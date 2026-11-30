@@ -18,7 +18,7 @@ AnyDocsOr
            , optDocTrySwitch = True
            , optDocTryOption = False
            , optDocDasheds = [ DashedShort 's' , DashedLong ('s' :| "econd") ]
-           , optDocDefault = Just "Second"
+           , optDocDefault = Just "second"
            , optDocExamples = []
            , optDocMetavar = Nothing
            , optDocHelp = Just "second"

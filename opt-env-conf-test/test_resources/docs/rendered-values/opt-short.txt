@@ -1,1 +1,1 @@
-[33mrendered-values[m [36m[[m[37m--config-file[m [33mFILE_PATH[m[36m][m
+[33mrendered-values[m [36m[[m[37m--config-file[m [33mFILE_PATH[m[36m][m [36m[[m[37m--shape-option[m [33mSHAPE[m[36m][m [36m[[m[37m--map[m [33mMAP[m[36m][m

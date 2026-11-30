@@ -235,15 +235,16 @@
     "safe-coloured-text": {
       "flake": false,
       "locked": {
-        "lastModified": 1784903337,
-        "narHash": "sha256-5FCPqh/vyZk2hwdTxS8+JVcP0TOoJ2GVq+XLIC2zQLs=",
+        "lastModified": 1795954792,
+        "narHash": "sha256-7386C44Uf2JFZ/AQAXbCpGuqWYzTEMQLpRWoCmZXMmA=",
         "owner": "NorfairKing",
         "repo": "safe-coloured-text",
-        "rev": "b228e0e8dabf628581a56240aefc3e6e1b3694e6",
+        "rev": "f91280f3975020476994c369516a0c82b585130e",
         "type": "github"
       },
       "original": {
         "owner": "NorfairKing",
+        "ref": "multi-line-table-cells",
         "repo": "safe-coloured-text",
         "type": "github"
       }

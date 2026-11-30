@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.18.0.0] - 2026-11-29
+
+### Added
+
+* `showViaCodec`, to show a value the way its codec encodes it, as YAML.
+
+### Changed
+
+* `value` and `withDefault` require a `HasCodec` instance instead of a `Show`
+  instance, and documentation shows their default with `showViaCodec`.
+  This way, users of a program do not see Haskell syntax, like constructor
+  names, in its documentation.
+  Use `valueWithShown` and `withShownDefault` to show a default differently.
+* A default that spans multiple lines, like a list or an object, is shown
+  below its label in documentation.
+
 ## [0.17.0.0] - 2026-11-16
 
 ### Added

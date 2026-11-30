@@ -1,1 +1,5 @@
-  [37m--config-file[m [34mPath to the configuration file[m
+  [37m--config-file[m  [34mPath to the configuration file[m                                                                   
+  [37m--shape-option[m [34ma sum type option, without a configuration codec, with a default from withDefault[m default: [33mcircle[m
+  [37m--map[m          [34ma map with a default, which spans multiple lines[m                                  default:       
+                                                                                                     [33mone: 1[m       
+                                                                                                     [33mtwo: 2[m       

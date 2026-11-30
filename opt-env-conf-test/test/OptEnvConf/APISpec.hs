@@ -5,6 +5,7 @@
 module OptEnvConf.APISpec (spec) where
 
 import Autodocodec
+import Data.List.NonEmpty (NonEmpty (..))
 import Data.Map (Map)
 import qualified Data.Map as M
 import Data.Text (Text)
@@ -195,7 +196,7 @@ sumTypeParser =
               ],
             setting
               [ h,
-                valueWithShown renderSumType SumTypeA
+                value SumTypeA
               ]
           ]
 
@@ -227,7 +228,10 @@ secretParser =
         ]
 
 data FirstOrSecond = First | Second
-  deriving (Show)
+  deriving (Show, Eq)
+
+instance HasCodec FirstOrSecond where
+  codec = stringConstCodec ((First, "first") :| [(Second, "second")])
 
 instance HasParser FirstOrSecond where
   settingsParser =
@@ -308,7 +312,27 @@ bigConfigParser =
         help "big configuration object"
       ]
 
-data RenderedValues = RenderedValues !BigConfig ![Int] !Int
+data RenderedValues
+  = RenderedValues
+      !BigConfig
+      ![Int]
+      !Int
+      !Text
+      !Bool
+      !Shape
+      !Shape
+      !Shape
+      !(Map Text Int)
+
+data Shape
+  = ShapeCircle
+  | ShapeRoundedSquare
+  deriving (Eq)
+
+instance HasCodec Shape where
+  codec =
+    stringConstCodec
+      ((ShapeCircle, "circle") :| [(ShapeRoundedSquare, "rounded-square")])
 
 renderedValuesParser :: Parser RenderedValues
 renderedValuesParser =
@@ -338,6 +362,51 @@ renderedValuesParser =
         [ decodeOnlyConfWith "decode-only" (fromIntegral <$> (codec :: JSONCodec Word)),
           help "a number with a codec that can only decode",
           value 5
+        ]
+      <*> setting
+        [ conf "text",
+          help "a text with a default",
+          value "some-file.txt"
+        ]
+      <*> setting
+        [ conf "bool",
+          help "a bool with a default",
+          value True
+        ]
+      <*> setting
+        [ conf "shape",
+          help "a sum type with a default",
+          value ShapeRoundedSquare
+        ]
+      <*> withDefault
+        ShapeRoundedSquare
+        ( setting
+            [ conf "shape-with-default",
+              help "a sum type with a default from withDefault"
+            ]
+        )
+      <*> withDefault
+        ShapeCircle
+        ( setting
+            [ option,
+              long "shape-option",
+              metavar "SHAPE",
+              reader $ eitherReader $ \case
+                "circle" -> Right ShapeCircle
+                "rounded-square" -> Right ShapeRoundedSquare
+                s -> Left $ unwords ["Unknown shape:", s],
+              help "a sum type option, without a configuration codec, with a default from withDefault"
+            ]
+        )
+      <*> setting
+        [ conf "map",
+          option,
+          long "map",
+          metavar "MAP",
+          reader $ eitherReader $ const $ Left "not supported",
+          env "MAP",
+          help "a map with a default, which spans multiple lines",
+          value (M.fromList [("one", 1), ("two", 2)])
         ]
 
 enableDisableExampleParser :: Parser EnableDisable

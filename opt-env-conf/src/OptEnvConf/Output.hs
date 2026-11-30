@@ -62,8 +62,20 @@ envVarChunk = fore white . chunk . T.pack
 confValChunk :: NonEmpty String -> Chunk
 confValChunk = fore white . chunk . T.pack . intercalate "." . NE.toList
 
+-- | Show a default value in a table cell, which may span multiple lines
 defaultValueChunks :: String -> [Chunk]
-defaultValueChunks val = ["default: ", fore yellow $ chunk $ T.pack val]
+defaultValueChunks = intercalate ["\n"] . defaultValueLines
+
+-- | Show a default value on its own lines
+--
+-- A default that spans multiple lines is shown below the label, indented.
+defaultValueLines :: String -> [[Chunk]]
+defaultValueLines val =
+  let valueChunk :: String -> Chunk
+      valueChunk = fore yellow . chunk . T.pack
+   in case lines val of
+        ls@(_ : _ : _) -> ["default:"] : indent (map (pure . valueChunk) ls)
+        _ -> [["default: ", valueChunk val]]
 
 exampleValuesChunks :: [String] -> [Chunk]
 exampleValuesChunks vals = case vals of

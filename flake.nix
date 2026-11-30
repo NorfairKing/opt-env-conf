@@ -12,7 +12,7 @@
     validity.flake = false;
     autodocodec.url = "github:NorfairKing/autodocodec";
     autodocodec.flake = false;
-    safe-coloured-text.url = "github:NorfairKing/safe-coloured-text";
+    safe-coloured-text.url = "github:NorfairKing/safe-coloured-text/multi-line-table-cells";
     safe-coloured-text.flake = false;
     fast-myers-diff.url = "github:NorfairKing/fast-myers-diff";
     fast-myers-diff.flake = false;

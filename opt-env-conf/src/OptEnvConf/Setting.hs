@@ -37,6 +37,7 @@ module OptEnvConf.Setting
     name,
     value,
     valueWithShown,
+    showViaCodec,
     example,
     shownExample,
     exampleValue,
@@ -64,6 +65,7 @@ module OptEnvConf.Setting
 where
 
 import Autodocodec
+import Autodocodec.Yaml (encodeYamlViaCodec)
 import qualified Data.Aeson as JSON
 import Data.Hashable
 import Data.List.NonEmpty (NonEmpty (..), (<|))
@@ -72,6 +74,8 @@ import Data.Maybe
 import Data.Set (Set)
 import qualified Data.Set as Set
 import qualified Data.Text as T
+import qualified Data.Text.Encoding as TE
+import qualified Data.Text.Encoding.Error as TE
 import OptEnvConf.Args (Dashed (..), renderDashed)
 import OptEnvConf.Capability
 import OptEnvConf.Casing
@@ -489,14 +493,26 @@ name s =
 --
 -- Multiple 'value's override eachother.
 --
+-- Documentation shows the default with 'showViaCodec', so that users of the
+-- program do not see Haskell syntax like constructor names.
+--
 -- API Note: @default@ is not a valid identifier in Haskell.
 -- I'd also have preferred @default@ instead.
-value :: (Show a) => a -> Builder a
-value = valueWithShown show
+value :: (HasCodec a) => a -> Builder a
+value = valueWithShown showViaCodec
 
 -- | Set the default value, along with version of it shown by a custom function.
 valueWithShown :: (a -> String) -> a -> Builder a
 valueWithShown show' a = Builder [BuildSetDefault a (show' a)]
+
+-- | Show a value the way its codec encodes it, as YAML
+--
+-- This is how it would be written in a configuration file.
+-- A value like a list or an object spans multiple lines.
+showViaCodec :: (HasCodec a) => a -> String
+showViaCodec a =
+  let t = TE.decodeUtf8With TE.lenientDecode (encodeYamlViaCodec a)
+   in T.unpack (fromMaybe t (T.stripSuffix (T.pack "\n") t))
 
 -- | Provide an example value for documentation.
 --

@@ -25,12 +25,12 @@ greet [--config-file FILE_PATH] [-g|--greeting GREETING] [SUBJECT] [-p|--polite]
   config:
     greeting: # or null
       <string>
-  default: "Hello"
+  default: Hello
   example: Greetings
 
   Who to greet
   argument: SUBJECT
-  default: "world"
+  default: world
 
   Whether to be polite
   switch: -p|--polite
@@ -38,30 +38,30 @@ greet [--config-file FILE_PATH] [-g|--greeting GREETING] [SUBJECT] [-p|--polite]
   config:
     polite: # or null
       <boolean>
-  default: False
+  default: false
 
 .Sh OPTIONS
-  -h|--help     Show this help text                                                  
-  --version     Output version information: 0.0.0                                    
-  --config-file Path to the configuration file                                       
-  -g|--greeting Greeting to use                   default: "Hello" example: Greetings
-  SUBJECT       Who to greet                      default: "world"                   
-  -p|--polite   Whether to be polite              default: False                     
+  -h|--help     Show this help text                                                
+  --version     Output version information: 0.0.0                                  
+  --config-file Path to the configuration file                                     
+  -g|--greeting Greeting to use                   default: Hello example: Greetings
+  SUBJECT       Who to greet                      default: world                   
+  -p|--polite   Whether to be polite              default: false                   
 
 .Sh ENVIRONMENT VARIABLES
-  GREET_CONFIG_FILE FILE_PATH   Path to the configuration file                                        
-  GREET_GREETING GREETING       Greeting to use                  default: "Hello"   example: Greetings
-  GREET_POLITE ANY              Whether to be polite             default: False                       
+  GREET_CONFIG_FILE FILE_PATH   Path to the configuration file                                      
+  GREET_GREETING GREETING       Greeting to use                  default: Hello   example: Greetings
+  GREET_POLITE ANY              Whether to be polite             default: false                     
 
 .Sh CONFIGURATION VALUES
   Greeting to use
-  default: "Hello"
+  default: Hello
   example: Greetings
   greeting:
     # or null
     <string>
   Whether to be polite
-  default: False
+  default: false
   polite:
     # or null
     <boolean>

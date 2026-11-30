@@ -7,7 +7,7 @@
 .Sh VERSION
 0.0.0
 .Sh SYNOPSIS
-rendered-values [--config-file FILE_PATH]
+rendered-values [--config-file FILE_PATH] [--shape-option SHAPE] [--map MAP]
 .Sh SETTINGS
   Show this help text
   switch: -h|--help
@@ -35,7 +35,10 @@ rendered-values [--config-file FILE_PATH]
   config:
     list: # or null
       - <integer> # 64 bit signed integer
-  default: [1,2,3]
+  default:
+    - 1
+    - 2
+    - 3
 
   a number with a codec that can only decode
   config:
@@ -43,13 +46,65 @@ rendered-values [--config-file FILE_PATH]
       <integer> # 64 bit unsigned integer
   default: 5
 
+  a text with a default
+  config:
+    text: # or null
+      <string>
+  default: some-file.txt
+
+  a bool with a default
+  config:
+    bool: # or null
+      <boolean>
+  default: true
+
+  a sum type with a default
+  config:
+    shape: # or null
+      # one of
+      [ circle
+      , rounded-square
+      ]
+  default: rounded-square
+
+  a sum type with a default from withDefault
+  config:
+    shape-with-default: # or null
+      # one of
+      [ circle
+      , rounded-square
+      ]
+  default: rounded-square
+
+  a sum type option, without a configuration codec, with a default from withDefault
+  option: --shape-option SHAPE
+  default: circle
+
+  a map with a default, which spans multiple lines
+  option: --map MAP
+  env: MAP MAP
+  config:
+    map: # or null
+      <key>: 
+        <integer> # 64 bit signed integer
+  default:
+    one: 1
+    two: 2
+
 .Sh OPTIONS
-  -h|--help     Show this help text              
-  --version     Output version information: 0.0.0
-  --config-file Path to the configuration file   
+  -h|--help      Show this help text                                                                              
+  --version      Output version information: 0.0.0                                                                
+  --config-file  Path to the configuration file                                                                   
+  --shape-option a sum type option, without a configuration codec, with a default from withDefault default: circle
+  --map          a map with a default, which spans multiple lines                                  default:       
+                                                                                                     one: 1       
+                                                                                                     two: 2       
 
 .Sh ENVIRONMENT VARIABLES
-  CONFIG_FILE FILE_PATH   Path to the configuration file
+  CONFIG_FILE FILE_PATH   Path to the configuration file                             
+  MAP MAP                 a map with a default, which spans multiple lines   default:
+                                                                             one: 1  
+                                                                             two: 2  
 
 .Sh CONFIGURATION VALUES
   an object with a default and an example
@@ -64,7 +119,10 @@ rendered-values [--config-file FILE_PATH]
     sub: # optional
       <string>
   a list with a default
-  default: [1,2,3]
+  default:
+    - 1
+    - 2
+    - 3
   list:
     # or null
     - <integer> # 64 bit signed integer
@@ -73,4 +131,38 @@ rendered-values [--config-file FILE_PATH]
   decode-only:
     # or null
     <integer> # 64 bit unsigned integer
+  a text with a default
+  default: some-file.txt
+  text:
+    # or null
+    <string>
+  a bool with a default
+  default: true
+  bool:
+    # or null
+    <boolean>
+  a sum type with a default
+  default: rounded-square
+  shape:
+    # or null
+    # one of
+    [ circle
+    , rounded-square
+    ]
+  a sum type with a default from withDefault
+  default: rounded-square
+  shape-with-default:
+    # or null
+    # one of
+    [ circle
+    , rounded-square
+    ]
+  a map with a default, which spans multiple lines
+  default:
+    one: 1
+    two: 2
+  map:
+    # or null
+    <key>: 
+      <integer> # 64 bit signed integer
 
