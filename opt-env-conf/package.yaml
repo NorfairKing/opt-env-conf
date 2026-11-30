@@ -1,5 +1,5 @@
 name: opt-env-conf
-version: '0.17.0.0'
+version: '0.18.0.0'
 github: "NorfairKing/opt-env-conf"
 copyright: ! 'Copyright: (c) 2024-2025 Tom Sydney Kerckhove'
 license: LGPL-3
@@ -30,7 +30,7 @@ library:
   - path-io
   - path-io
   - safe-coloured-text >= 0.3.0.2
-  - safe-coloured-text-layout >= 0.2.0.0
+  - safe-coloured-text-layout >= 0.2.1.0
   - selective
   - text
   - validity

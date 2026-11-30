@@ -38,7 +38,7 @@ AnyDocsAnd
                          ])
                   ) :|
                     [])
-           , setDocDefault = Just "\"Hello\""
+           , setDocDefault = Just "Hello"
            , setDocExamples = [ "Greetings" ]
            , setDocMetavar = Just "GREETING"
            , setDocHelp = Just "Greeting to use"
@@ -52,7 +52,7 @@ AnyDocsAnd
            , setDocDasheds = []
            , setDocEnvVars = Nothing
            , setDocConfKeys = Nothing
-           , setDocDefault = Just "\"world\""
+           , setDocDefault = Just "world"
            , setDocExamples = []
            , setDocMetavar = Just "SUBJECT"
            , setDocHelp = Just "Who to greet"
@@ -69,7 +69,7 @@ AnyDocsAnd
                Just
                  (( "polite" :| [] , AnyOfSchema (NullSchema :| [ BoolSchema ]) ) :|
                     [])
-           , setDocDefault = Just "False"
+           , setDocDefault = Just "false"
            , setDocExamples = []
            , setDocMetavar = Just "ANY"
            , setDocHelp = Just "Whether to be polite"

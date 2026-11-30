@@ -272,9 +272,7 @@ renderSetDocWithoutHeader SetDoc {..} =
             (NE.toList confs)
         | confs <- maybeToList setDocConfKeys
         ],
-      [ defaultValueChunks dv
-      | dv <- maybeToList setDocDefault
-      ],
+      concatMap defaultValueLines (maybeToList setDocDefault),
       [ exampleValuesChunks setDocExamples
       | not (null setDocExamples)
       ]
@@ -815,7 +813,7 @@ renderConfDoc :: ConfDoc -> [[Chunk]]
 renderConfDoc ConfDoc {..} =
   concat
     [ [[mHelpChunk confDocHelp]],
-      [defaultValueChunks d | d <- maybeToList confDocDefault],
+      concatMap defaultValueLines (maybeToList confDocDefault),
       [exampleValuesChunks confDocExamples | not (null confDocExamples)],
       concatMap
         ( \(key, schema) ->

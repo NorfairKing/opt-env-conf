@@ -1,10 +1,21 @@
-AnyDocsOr
-  [ AnyDocsSingle
+AnyDocsAnd
+  [ AnyDocsOr
+      [ AnyDocsSingle
+          EnvDoc
+            { envDocVars = "CONFIG_FILE" :| []
+            , envDocDefault = Nothing
+            , envDocExamples = []
+            , envDocMetavar = Just "FILE_PATH"
+            , envDocHelp = Just "Path to the configuration file"
+            }
+      ]
+  , AnyDocsSingle
       EnvDoc
-        { envDocVars = "CONFIG_FILE" :| []
-        , envDocDefault = Nothing
+        { envDocVars = "MAP" :| []
+        , envDocDefault = Just "one: 1\ntwo: 2"
         , envDocExamples = []
-        , envDocMetavar = Just "FILE_PATH"
-        , envDocHelp = Just "Path to the configuration file"
+        , envDocMetavar = Just "MAP"
+        , envDocHelp =
+            Just "a map with a default, which spans multiple lines"
         }
   ]

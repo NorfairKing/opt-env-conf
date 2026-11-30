@@ -86,9 +86,10 @@ parserNixOptions = go
                               Just encode -> pure (encode a)
                               -- A codec that can only decode can still
                               -- document the default when what it shows as is
-                              -- a value that the codec accepts, like a number
-                              -- or a string.
-                              -- What else it shows as is Haskell, not Nix.
+                              -- JSON that the codec accepts, like a number.
+                              -- It is not parsed as YAML, because YAML would
+                              -- also read free text from 'valueWithShown' as
+                              -- a string, and document that as the default.
                               Nothing -> do
                                 v <- JSON.decodeStrictText (T.pack shown)
                                 _ <- JSON.parseMaybe (parseJSONVia configValSettingCodec) v

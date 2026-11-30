@@ -16,4 +16,35 @@ AnyDocsAnd
   , AnyDocsSingle Nothing
   , AnyDocsSingle Nothing
   , AnyDocsSingle Nothing
+  , AnyDocsSingle Nothing
+  , AnyDocsSingle Nothing
+  , AnyDocsSingle Nothing
+  , AnyDocsSingle Nothing
+  , AnyDocsSingle
+      (Just
+         OptDoc
+           { optDocTryArgument = False
+           , optDocTrySwitch = False
+           , optDocTryOption = True
+           , optDocDasheds = [ DashedLong ('s' :| "hape-option") ]
+           , optDocDefault = Just "circle"
+           , optDocExamples = []
+           , optDocMetavar = Just "SHAPE"
+           , optDocHelp =
+               Just
+                 "a sum type option, without a configuration codec, with a default from withDefault"
+           })
+  , AnyDocsSingle
+      (Just
+         OptDoc
+           { optDocTryArgument = False
+           , optDocTrySwitch = False
+           , optDocTryOption = True
+           , optDocDasheds = [ DashedLong ('m' :| "ap") ]
+           , optDocDefault = Just "one: 1\ntwo: 2"
+           , optDocExamples = []
+           , optDocMetavar = Just "MAP"
+           , optDocHelp =
+               Just "a map with a default, which spans multiple lines"
+           })
   ]

@@ -85,6 +85,7 @@ module OptEnvConf.Parser
   )
 where
 
+import Autodocodec (HasCodec)
 import Autodocodec.Yaml
 import Control.Applicative
 import Control.Monad
@@ -537,8 +538,10 @@ someNonEmpty = ParserSome mLoc
 -- cases.
 --
 -- This does nothing if the parser already has a default value.
-withDefault :: (Show a) => a -> Parser a -> Parser a
-withDefault = withShownDefault show
+--
+-- Documentation shows the default with 'showViaCodec', like 'value' does.
+withDefault :: (HasCodec a) => a -> Parser a -> Parser a
+withDefault = withShownDefault showViaCodec
 
 -- | Like 'withDefault' but lets you specfiy how to show the default value
 -- yourself.
