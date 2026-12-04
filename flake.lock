@@ -35,11 +35,11 @@
     "fast-myers-diff": {
       "flake": false,
       "locked": {
-        "lastModified": 1780340446,
-        "narHash": "sha256-PvJf6cAO7K6LwOluUq6yqVlrtrHR9vxBaPuuGVeXCUA=",
+        "lastModified": 1796380931,
+        "narHash": "sha256-HCt+m3wYEQBgVuEEoxdEKt/4h1fDNLvw6texEfCrL+M=",
         "owner": "NorfairKing",
         "repo": "fast-myers-diff",
-        "rev": "78ac171911bac6a9aafc2c9a642012c5a0e731f0",
+        "rev": "d018f8ddd5e75b896d4ed2cb8129d58d291aaeb8",
         "type": "github"
       },
       "original": {
@@ -182,11 +182,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1790500375,
-        "narHash": "sha256-XN3sDtn8TU9hAc9xqZ+SqRB/HHm2wjxM6aSWYLJU+oo=",
+        "lastModified": 1795742716,
+        "narHash": "sha256-ddfB/7u6gJk6VjxNOZit/MZssPhnFzC8BI5lfp6TuIk=",
         "owner": "cachix",
         "repo": "pre-commit-hooks.nix",
-        "rev": "a0e4241b51206fbcbf52fd322eb5f0cd80f153c4",
+        "rev": "26f3f17f0d64137a569aa30ad953a59ab6662be2",
         "type": "github"
       },
       "original": {
@@ -300,11 +300,11 @@
     "weeder-nix": {
       "flake": false,
       "locked": {
-        "lastModified": 1781183210,
-        "narHash": "sha256-W7bGjdXihcsFADLzivYkW/vFXC1KOl1WoMbs9xQQy1k=",
+        "lastModified": 1796381130,
+        "narHash": "sha256-gMSExuW2hteAFOr0XTMuHfmqkBcGRpXB/FbUoybDgMw=",
         "owner": "NorfairKing",
         "repo": "weeder-nix",
-        "rev": "e0f0c0532babecb3e5726a1fbc1f89c1472c4cd4",
+        "rev": "98e9f910c9cae8afc304946c8d525058cde3d914",
         "type": "github"
       },
       "original": {
