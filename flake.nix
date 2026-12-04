@@ -5,7 +5,8 @@
     extra-trusted-public-keys = "opt-env-conf.cachix.org-1:gkENPxoLqJMYgYsFOCCbA3wr3MkNfN5bdDQPjs4QHlU=";
   };
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.11";
+    nixpkgs-26_05.url = "github:NixOS/nixpkgs?ref=nixos-26.05";
     nixpkgs-25_11.url = "github:NixOS/nixpkgs?ref=nixos-25.11";
     pre-commit-hooks.url = "github:cachix/pre-commit-hooks.nix";
     validity.url = "github:NorfairKing/validity";
@@ -28,6 +29,7 @@
   outputs =
     { self
     , nixpkgs
+    , nixpkgs-26_05
     , nixpkgs-25_11
     , pre-commit-hooks
     , validity
@@ -81,6 +83,7 @@
           backwardCompatibilityCheckFor = nixpkgs: (haskellPackagesFor nixpkgs).optEnvConfRelease;
           allNixpkgs = {
             inherit
+              nixpkgs-26_05
               nixpkgs-25_11;
           };
           backwardCompatibilityChecks = pkgs.lib.mapAttrs (_: nixpkgs: backwardCompatibilityCheckFor nixpkgs) allNixpkgs;
@@ -176,6 +179,7 @@
         withHoogle = true;
         doBenchmark = true;
         buildInputs = with pkgs; [
+          cabal-install
           zlib
           mandoc
         ] ++ self.checks.${system}.pre-commit.enabledPackages;
