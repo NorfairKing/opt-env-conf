@@ -120,7 +120,7 @@ let
           (service.scriptArgs or [ ]) # TODO is this right?
           environment;
       in
-      (service.documentation or [ ]) ++ [ "${check}" ];
+      (service.documentation or [ ]) ++ [ "file://${check}" ];
   };
 
   # For home-manager:
@@ -148,7 +148,7 @@ let
             [ ] # TODO is this right?
             environment;
         in
-        (service.Unit.Documentation or [ ]) ++ [ "${check}" ];
+        (service.Unit.Documentation or [ ]) ++ [ "file://${check}" ];
     };
 
   opt-env-conf = overrideCabal (optEnvConfPkg "opt-env-conf") (old: {
